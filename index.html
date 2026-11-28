@@ -5741,25 +5741,18 @@ Transfusion Reaction</strong><br>
 </style>
 
 
-<style id="restore-realistic-emerald-ecg-animation-dark-mode">
-/* Keep the original emerald ECG monitor animation in dark mode; logo and halo stay pink. */
+
+
+
+<style id="dark-mode-main-menu-arrow-green-only">
+/* In dark mode, tint only the small launch arrows green to match the menu accent. */
 @media screen {
-  body.dark-mode .heartbeat-stage .ecg-base {
-    stroke: rgba(25, 135, 84, .32) !important;
+  body.dark-mode #main-view .consent-link::after {
+    color: #48c69a !important;
   }
-  body.dark-mode .heartbeat-stage .ecg-run {
-    stroke: #35c982 !important;
-    filter: drop-shadow(0 0 3px rgba(53, 201, 130, .55)) !important;
-  }
-  body.dark-mode .heartbeat-end-heart {
-    fill: #75e3ad !important;
-    stroke: #198754 !important;
-    filter: drop-shadow(0 2px 5px rgba(25, 135, 84, .35)) !important;
-  }
-  body.dark-mode .heartbeat-stage:hover .heartbeat-end-heart,
-  body.dark-mode .heartbeat-stage:focus-within .heartbeat-end-heart {
-    fill: #35c982 !important;
-    filter: drop-shadow(0 0 7px rgba(53, 201, 130, .75)) !important;
+  body.dark-mode #main-view .consent-link:hover::after,
+  body.dark-mode #main-view .consent-link:focus-visible::after {
+    color: #48c69a !important;
   }
 }
 </style>
