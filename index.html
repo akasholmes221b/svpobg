@@ -2426,8 +2426,8 @@ function toggleAvailableChecklist(viewId, button) {
         <h2>Obstetric History Proforma</h2>
         <p class="uga-sub">Copy the template below with its line breaks preserved.</p>
         <textarea id="obstetric-history-copytext" readonly style="width:100%;min-height:650px;box-sizing:border-box;padding:16px;border:1px solid #e3a8c1;border-radius:12px;background:var(--input-bg,#fff);color:var(--text-color,#333);font:inherit;line-height:1.55;white-space:pre-wrap;">AGE: Years
-Primi+ months days of amenorrohea
-G P A L+ months days of amenorrohea
+Primi+ months days of amenorrhoea
+G P A L+ months days of amenorrhoea
 Ultrasound Maturity: weeks days (according to  weeks scan)
 
 COMPLAIN OF:
@@ -5634,31 +5634,59 @@ Transfusion Reaction</strong><br>
       var cy = logoRect ? logoRect.top + logoRect.height / 2 : dustH / 2;
       var diameter = ecgRect && ecgRect.width ? ecgRect.width : Math.min(700, dustW);
       var radius = diameter / 2;
-      var count = Math.max(300, Math.round(diameter * .72));
-      var progress = Math.min(1, elapsed / 1.5);
-      // During the logo-click sequence, the circle completes once and then
-      // hands off to the dedication screen. The circle progresses only after the logo is clicked.
-      var continuousRotation = pendingDedication ? 0 : Math.max(0, elapsed - 1.5) * 0.18;
-      var seed = 41;
-      for (var i = 0; i < count; i++) {
-        seed = (seed * 16807) % 2147483647;
-        var jitter = (seed / 2147483647 - .5) * 5.2;
-        seed = (seed * 16807) % 2147483647;
-        var fraction = seed / 2147483647;
-        var angle = -Math.PI / 2 + fraction * Math.PI * 2 * progress + continuousRotation;
-        var radial = radius + jitter;
-        var x = cx + Math.cos(angle) * radial;
-        var y = cy + Math.sin(angle) * radial;
-        var twinkle = .45 + .55 * Math.abs(Math.sin(elapsed * 2.1 + i * .73));
-        var size = .32 + (i % 5) * .13;
-        var rgb = i % 3 === 0 ? '201,95,145' : (i % 3 === 1 ? '217,111,160' : '239,164,196');
+      // Celestial clock only: fine pink orbital arcs, with intermittent soft
+      // illumination. No stardust particles or orbiting dots.
+      var progress = Math.min(1, elapsed / 2.0);
+      var continuousRotation = pendingDedication ? 0 : Math.max(0, elapsed - 2.0) * 0.18;
+      dustCtx.save();
+      dustCtx.translate(cx, cy);
+      var ringReveal = Math.min(1, elapsed / 2.0);
+      var ringRadii = [radius - 13, radius + 13, radius + 30];
+      for (var ringIndex = 0; ringIndex < ringRadii.length; ringIndex++) {
+        var ringRadius = ringRadii[ringIndex];
+        // Ring direction and starting position:
+        // outer: 12 o'clock, clockwise; middle: 12 o'clock, counter-clockwise;
+        // inner: 6 o'clock, clockwise. A full turn returns each ring to its start.
+        var startAngle = ringIndex === 0 ? -Math.PI / 2 :
+                         ringIndex === 1 ? -Math.PI / 2 :
+                         Math.PI / 2;
+        var direction = ringIndex === 1 ? -1 : 1;
+        var ringRotation = startAngle + direction * (Math.PI * 2) * ringReveal;
+        var arcLength = (Math.PI * 2) * ringReveal; // Full 360° in 2 seconds.
+        // Different pulse phases make the glow appear occasionally, not all at once.
+        var glowPulse = Math.max(0, Math.sin(elapsed * 2.35 + ringIndex * 2.1));
+        var ringOpacity = 0.13 + glowPulse * 0.42;
         dustCtx.beginPath();
-        dustCtx.arc(x, y, size, 0, Math.PI * 2);
-        dustCtx.fillStyle = 'rgba(' + rgb + ',' + (twinkle * .96).toFixed(3) + ')';
-        dustCtx.shadowBlur = 3.8;
-        dustCtx.shadowColor = 'rgba(217,111,160,' + (twinkle * .58).toFixed(3) + ')';
+        dustCtx.arc(0, 0, ringRadius, ringRotation, ringRotation + arcLength);
+        dustCtx.strokeStyle = 'rgba(217,111,160,' + ringOpacity.toFixed(3) + ')';
+        dustCtx.lineWidth = (ringIndex === 1 ? 1.15 : 0.75) + glowPulse * 0.35;
+        dustCtx.shadowBlur = 2 + glowPulse * 12;
+        dustCtx.shadowColor = 'rgba(217,111,160,' + (0.18 + glowPulse * 0.68).toFixed(3) + ')';
+        dustCtx.stroke();
+      }
+      // Sparse luminous dust sheds from the moving ring paths.
+      // Each particle drifts slightly outward and fades, following its ring's orbit.
+      for (var dustIndex = 0; dustIndex < 54; dustIndex++) {
+        var ringForDust = dustIndex % 3;
+        var dustStartAngle = ringForDust === 0 ? -Math.PI / 2 :
+                             ringForDust === 1 ? -Math.PI / 2 :
+                             Math.PI / 2;
+        var dustDirection = ringForDust === 1 ? -1 : 1;
+        var dustAge = (elapsed * 0.62 + dustIndex * 0.137) % 1;
+        var dustAngle = dustStartAngle + dustDirection * (Math.PI * 2) * dustAge;
+        var dustRadius = ringRadii[ringForDust] + 1.5 + dustAge * (5 + (dustIndex % 4) * 2);
+        var dustX = Math.cos(dustAngle) * dustRadius;
+        var dustY = Math.sin(dustAngle) * dustRadius;
+        var dustAlpha = (1 - dustAge) * (0.28 + 0.5 * Math.max(0, Math.sin(elapsed * 3.2 + dustIndex)));
+        dustCtx.beginPath();
+        dustCtx.arc(dustX, dustY, 0.45 + (dustIndex % 3) * 0.18, 0, Math.PI * 2);
+        dustCtx.fillStyle = 'rgba(255,190,222,' + dustAlpha.toFixed(3) + ')';
+        dustCtx.shadowBlur = 3 + dustAlpha * 8;
+        dustCtx.shadowColor = 'rgba(217,111,160,' + dustAlpha.toFixed(3) + ')';
         dustCtx.fill();
       }
+
+      dustCtx.restore();
       dustCtx.shadowBlur = 0;
       if (pendingDedication && progress >= 1) {
         dustActive = false;
