@@ -519,6 +519,31 @@
             body.dark-mode
 
 
+            body.dark-mode #history-taking-view,
+            body.dark-mode #obstetric-history-proforma-view,
+            body.dark-mode #gynecology-history-proforma-view {
+                color: #e9ecef !important;
+            }
+            body.dark-mode #history-taking-view .uga-shell,
+            body.dark-mode #obstetric-history-proforma-view .uga-shell,
+            body.dark-mode #gynecology-history-proforma-view .uga-shell {
+                background-color: #1b2129 !important;
+                color: #e9ecef !important;
+                border-color: #495057 !important;
+            }
+            body.dark-mode #history-taking-view h2,
+            body.dark-mode #obstetric-history-proforma-view h2,
+            body.dark-mode #gynecology-history-proforma-view h2,
+            body.dark-mode #obstetric-history-proforma-view .uga-sub {
+                color: #f1f3f5 !important;
+            }
+            body.dark-mode #obstetric-history-proforma-view textarea {
+                background-color: #252c35 !important;
+                color: #f1f3f5 !important;
+                border-color: #596675 !important;
+                caret-color: #f1f3f5 !important;
+            }
+
             body.dark-mode .main-menu-card,
             body.dark-mode .form-container {
                 background-color: #1b2129;
@@ -1955,6 +1980,7 @@ body.dark-mode .search-box-heading {
   #main-view .link-group > .consent-link:nth-child(4)::before { content: "▤"; }
   #main-view .link-group > .consent-link:nth-child(5)::before { content: "⌁"; }
   #main-view .link-group > .consent-link:nth-child(6)::before { content: "◷"; }
+  #main-view .link-group > .consent-link:nth-child(7)::before { content: "▣"; }
   #main-view .link-group > .consent-link:hover {
     background: #fff9fc;
     color: #34444c;
@@ -2377,8 +2403,200 @@ function toggleAvailableChecklist(viewId, button) {
                 <a href="#notes-menu" class="consent-link">Notes</a>
                 <a href="#investigation-chart" class="consent-link">Investigation Chart</a>
                 <a href="#ultrasound-ga" class="consent-link">Ultrasound Gestational Age Calculator</a>
+                <a href="#history-taking" class="consent-link">History Taking Proforma</a>
             </div>
         </div>
+    </div>
+
+
+    <!-- History Taking Proforma menu and copy-ready templates -->
+    <div id="history-taking-view" style="display:none;min-height:100vh;padding:24px 16px 40px;box-sizing:border-box;">
+      <div class="top-nav" style="max-width:760px;margin:0 auto 14px;"><a href="#main" class="back-btn">&larr; Back to Main Menu</a></div>
+      <section class="uga-shell" style="max-width:760px;">
+        <h2>History Taking Proforma</h2>
+        <div class="uga-actions">
+          <a class="consent-link" href="#history-taking" id="obstetric-history-direct-copy" style="text-decoration:none;">Obstetric History Proforma</a>
+          <a class="consent-link" href="#history-taking" id="gynecology-history-direct-copy" style="text-decoration:none;">Gynecology History Proforma</a>
+        </div>
+      </section>
+    </div>
+    <div id="obstetric-history-proforma-view" style="display:none;min-height:100vh;padding:24px 16px 40px;box-sizing:border-box;">
+      <div class="top-nav" style="max-width:760px;margin:0 auto 14px;"><a href="#history-taking" class="back-btn">&larr; Back to History Taking Proforma</a></div>
+      <section class="uga-shell" style="max-width:760px;">
+        <h2>Obstetric History Proforma</h2>
+        <p class="uga-sub">Copy the template below with its line breaks preserved.</p>
+        <textarea id="obstetric-history-copytext" readonly style="width:100%;min-height:650px;box-sizing:border-box;padding:16px;border:1px solid #e3a8c1;border-radius:12px;background:var(--input-bg,#fff);color:var(--text-color,#333);font:inherit;line-height:1.55;white-space:pre-wrap;">AGE: Years
+Primi+ months days of amenorrohea
+G P A L+ months days of amenorrohea
+Ultrasound Maturity: weeks days (according to  weeks scan)
+
+COMPLAIN OF:
+
+OBSTETRIC HISTORY:
+Active Married Life: 
+
+Full Term Normal Delivery/ Years/ Live
+Full Term Cesarean Section/ Years/ Live/ Indication:
+
+Spontaneous Abortion/ @ Months of Amenorrhoea/ Years Back/ Followed by D & E
+Induced Abortion @ Months of Amenorrhoea/ Years Back/ Followed by D & E
+
+Preterm Vaginal Delivery/ Years/ Live/
+Preterm Cesarean Section/ Years/ Live/ Indication:
+
+MENSTRUAL HISTORY:
+Last Menstrual Period:
+Expected Date of Delivery:
+
+PAST MENSTRUAL HISTORY:
+3-4 Days/ 28-30 Days Regular/ Moderate/ Painless
+
+PAST SURGICAL/ MEDICAL HISTORY: No history of Hypertension/ Thyroid Disorders/ Tuberculosis/ Cardiac Disease/ Renal Disease/ Jaundice/ Epilepsy
+No history of any Major/Minor surgical procedure
+
+FAMILY HISTORY: Not Significant
+
+ON EXAMINATION:
+Seen by DR.
+&#x9;DR.
+PIO: Nil
+T: Normal
+Pulse:  bpm
+Blood Pressure:  mmHg
+Respiratory System: Bilateral Air-entry Present
+Cardiovascular System: S1 S2 Heart Sounds Heard
+Per Abdominal Examination:
+
+Per Vaginal Examination:
+
+Advice:
+RANC
+Hematinics
+Tablet Folic Acid 1-0-0 for Days.
+Tablet Iron 1-0-1 for Days.
+Tablet Calcium 0-1-0 for Days.
+Follow up after Days in Gynecology OPD on Tuesday/ Friday.
+
+
+Investigations:
+USG Fetus: 
+
+Complete Blood Count
+Blood Grouping and Rh Typing
+
+Serum TSH, Free T3, Free T4
+
+OGTT
+FBS
+PPBS
+HbA1C
+
+Urine Routine Micro
+Urine Culture-Sensitivity
+Urine for Albumin
+
+Renal Function Test
+Liver Function Test
+Coagulation Profile
+
+HIV
+HBsAg
+HCV</textarea>
+        <div class="uga-actions"><button type="button" id="copy-obstetric-history">Copy Proforma</button><span id="obstetric-copy-status" aria-live="polite"></span></div>
+      </section>
+    </div>
+    <div id="gynecology-history-proforma-view" style="display:none;min-height:100vh;padding:24px 16px 40px;box-sizing:border-box;">
+      <div class="top-nav" style="max-width:760px;margin:0 auto 14px;"><a href="#history-taking" class="back-btn">&larr; Back to History Taking Proforma</a></div>
+      <section class="uga-shell" style="max-width:760px;">
+<h2>Gynecology History Proforma</h2>
+<p class="uga-sub">Copy the template below with its line breaks preserved.</p>
+<textarea id="gynecology-history-copytext" readonly style="width:100%;min-height:650px;box-sizing:border-box;padding:16px;border:1px solid #e3a8c1;border-radius:12px;background:var(--input-bg,#fff);color:var(--text-color,#333);font:inherit;line-height:1.55;white-space:pre-wrap;">AGE: Years
+P A L
+
+COMPLAIN OF:
+
+OBSTETRIC HISTORY:
+Full Term Normal Delivery/ Years/ Live
+Full Term Cesarean Section/ Years/ Live/ Indication:
+
+Spontaneous Abortion/ @ Months of Amenorrhoea/ Years Back/ Followed by D & E
+Induced Abortion @ Months of Amenorrhoea/ Years Back/ Followed by D & E
+
+Preterm Vaginal Delivery/ Years/ Live/
+Preterm Cesarean Section/ Years/ Live/ Indication:
+
+PRESENT MENSTRUAL HISTORY:
+Age of Menarche: Years
+Last Menstrual Period:
+3-4 Days/ 28-30 Days 
+Regular/ 
+Moderate/
+No History of Clot Passage
+Not Foul smelling 
+Painless
+
+PAST MENSTRUAL HISTORY:
+3-4 Days/ 28-30 Days 
+Regular/ 
+Moderate/
+No History of Clot Passage
+Not Foul smelling  
+Painless
+
+PAST SURGICAL/ MEDICAL HISTORY: No history of Hypertension/ Thyroid Disorders/ Tuberculosis/ Cardiac Disease/ Renal Disease/ Jaundice/ Epilepsy
+
+No history of any Major/Minor surgical procedure
+
+FAMILY HISTORY: Not Significant
+
+ON EXAMINATION:
+Seen by DR.
+&#x9;DR.
+PIO: Nil
+T: Normal
+Pulse:  bpm
+Blood Pressure:  mmHg
+Respiratory System: Bilateral Air-entry Present
+Cardiovascular System: S1 S2 Heart Sounds Heard
+Per Abdominal Examination:
+
+Per Speculum Examination:
+
+Per Vaginal Examination:
+
+Advice:
+
+Follow up after Days in Gynecology OPD on Tuesday/ Friday.
+
+Investigations:
+Complete Blood Count
+Blood Grouping and Rh Typing
+
+Serum TSH, Free T3, Free T4
+
+OGTT
+FBS
+PPBS
+HbA1C
+
+Urine Routine Micro
+Urine Culture-Sensitivity
+
+Renal Function Test
+Liver Function Test
+Coagulation Profile
+
+HIV
+HBsAg
+HCV
+
+USG Pelvis:
+USG Whole Abdomen: 
+
+2D ECHO
+Chest X-Ray (PA)</textarea>
+<div class="uga-actions"><button type="button" id="copy-gynecology-history">Copy Proforma</button><span id="gynecology-copy-status" aria-live="polite"></span></div>
+</section>
     </div>
 
     <!-- ==========================================
@@ -4387,6 +4605,9 @@ Transfusion Reaction</strong><br>
             document.getElementById('induction-note-view').style.display = 'none'; 
             document.getElementById('investigation-chart-view').style.display = 'none';
             document.getElementById('ultrasound-ga-view').style.display = 'none';
+            document.getElementById('history-taking-view').style.display = 'none';
+            document.getElementById('obstetric-history-proforma-view').style.display = 'none';
+            document.getElementById('gynecology-history-proforma-view').style.display = 'none';
             document.body.classList.remove('investigation-printing');
             
             // Show the requested view
@@ -4404,6 +4625,12 @@ Transfusion Reaction</strong><br>
                 document.getElementById('induction-note-view').style.display = 'block'; 
             } else if (hash === '#ultrasound-ga') {
                 document.getElementById('ultrasound-ga-view').style.display = 'block';
+            } else if (hash === '#history-taking') {
+                document.getElementById('history-taking-view').style.display = 'block';
+            } else if (hash === '#obstetric-history-proforma') {
+                document.getElementById('obstetric-history-proforma-view').style.display = 'block';
+            } else if (hash === '#gynecology-history-proforma') {
+                document.getElementById('gynecology-history-proforma-view').style.display = 'block';
             } else if (hash === '#investigation-chart') {
                 document.getElementById('investigation-chart-view').style.display = 'block';
                 document.body.classList.add('investigation-printing');
@@ -5700,6 +5927,112 @@ Transfusion Reaction</strong><br>
             }
         }
 </style>
+
+<style id="history-proforma-copied-popup-style">
+  #history-proforma-copied-popup {
+    position: fixed; z-index: 100000;
+    display: none; pointer-events: none;
+  }
+  #history-proforma-copied-popup.show { display: block; }
+  #history-proforma-copied-popup .copied-message {
+    padding: 8px 13px; border-radius: 10px;
+    background: #fff8fc; color: #c65383;
+    border: 1px solid #e5a2bf;
+    box-shadow: 0 5px 16px rgba(190, 82, 132, .22);
+    font-size: 14px; font-weight: 850;
+    letter-spacing: .06em; white-space: nowrap; text-align: center;
+    animation: historyCopiedPop .16s ease-out both;
+  }
+  @keyframes historyCopiedPop {
+    from { opacity: 0; transform: scale(.78); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  body.dark-mode #history-proforma-copied-popup .copied-message {
+    background: #1b2129; color: #9bd8bd; border-color: #65c18b;
+  }
+</style>
+<div id="history-proforma-copied-popup" role="status" aria-live="polite">
+  <div class="copied-message">COPIED!</div>
+</div>
+<script id="obstetric-history-proforma-copy">
+(() => {
+  const field = document.getElementById('obstetric-history-copytext');
+  const status = document.getElementById('obstetric-copy-status');
+  const directLink = document.getElementById('obstetric-history-direct-copy');
+  const button = document.getElementById('copy-obstetric-history');
+  const copiedPopup = document.getElementById('history-proforma-copied-popup');
+  let popupTimeout;
+  function showCopiedPopup(event) {
+    if (!copiedPopup) return;
+    const cursorX = event && Number.isFinite(event.clientX) ? event.clientX : window.innerWidth / 2;
+    const cursorY = event && Number.isFinite(event.clientY) ? event.clientY : window.innerHeight / 2;
+    copiedPopup.style.left = Math.min(cursorX + 12, window.innerWidth - 115) + 'px';
+    copiedPopup.style.top = Math.min(cursorY + 12, window.innerHeight - 48) + 'px';
+    copiedPopup.classList.add('show');
+    clearTimeout(popupTimeout);
+    popupTimeout = setTimeout(() => copiedPopup.classList.remove('show'), 1100);
+  }
+  if (!field) return;
+
+  async function copyProforma(event) {
+    if (event) event.preventDefault();
+    try {
+      await navigator.clipboard.writeText(field.value);
+      if (status) status.textContent = 'Obstetric History Proforma copied to clipboard.';
+    } catch (err) {
+      field.focus();
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      const ok = document.execCommand('copy');
+      if (status) status.textContent = ok ? 'Obstetric History Proforma copied to clipboard.' : 'Text selected. Please copy manually.';
+    }
+  }
+
+  if (directLink) directLink.addEventListener('click', async (event) => {
+    event.preventDefault();
+    await copyProforma(event);
+    showCopiedPopup(event);
+  });
+  if (button) button.addEventListener('click', copyProforma);
+
+  const gyneDirectLink = document.getElementById('gynecology-history-direct-copy');
+  const gyneField = document.getElementById('gynecology-history-copytext');
+  const gyneStatus = document.getElementById('gynecology-copy-status');
+  if (gyneDirectLink && gyneField) {
+    gyneDirectLink.addEventListener('click', async (event) => {
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(gyneField.value);
+        if (gyneStatus) gyneStatus.textContent = 'Gynecology History Proforma copied to clipboard.';
+      } catch (err) {
+        gyneField.focus();
+        gyneField.select();
+        gyneField.setSelectionRange(0, gyneField.value.length);
+        const copied = document.execCommand('copy');
+        if (gyneStatus) gyneStatus.textContent = copied ? 'Gynecology History Proforma copied to clipboard.' : 'Text selected. Please copy manually.';
+      }
+      showCopiedPopup(event);
+    });
+  }
+
+  const gyneButton = document.getElementById('copy-gynecology-history');
+  if (gyneField && gyneButton) {
+    gyneButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(gyneField.value);
+        if (gyneStatus) gyneStatus.textContent = 'Gynecology History Proforma copied to clipboard.';
+      } catch (err) {
+        gyneField.focus();
+        gyneField.select();
+        gyneField.setSelectionRange(0, gyneField.value.length);
+        const copied = document.execCommand('copy');
+        if (gyneStatus) gyneStatus.textContent = copied ? 'Gynecology History Proforma copied to clipboard.' : 'Text selected. Please copy manually.';
+      }
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
 
