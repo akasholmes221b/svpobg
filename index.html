@@ -474,7 +474,7 @@
            ========================================= */
         /* iOS Settings-inspired theme switch */
         #theme-toggle {
-            position: fixed; top: 15px; right: 16px; z-index: 9999;
+            position: static; top: auto; right: auto; z-index: auto; margin: 0;
             display: inline-flex; align-items: center; gap: 10px;
             border: 1px solid rgba(130,130,140,.25); border-radius: 14px;
             background: rgba(255,255,255,.94); color: #30323a;
@@ -497,7 +497,7 @@
 
 
         @media (max-width: 480px) {
-            #theme-toggle { top: 10px; right: 10px; padding: 7px 8px; gap: 7px; }
+            #theme-toggle { padding: 7px 8px; gap: 7px; }
 
         }
         @media print { #theme-toggle,
@@ -1101,8 +1101,9 @@
         box-shadow: 0 12px 24px rgba(29, 73, 72, .09);
       }
       #theme-toggle {
-        top: 18px;
-        right: 18px;
+        position: static;
+        top: auto;
+        right: auto;
         border: 1px solid #d5e4df;
         background: rgba(255,255,255,.92);
         color: var(--clinic-ink);
@@ -1229,7 +1230,7 @@
         .main-menu-card { border-radius: 20px; padding: 32px 20px; }
         .consent-link { min-height: 58px; padding: 14px 15px; font-size: 14px; }
         .form-container { border-radius: 16px; }
-        #theme-toggle { top: 10px; right: 10px; padding: 8px 12px; font-size: 12px; }
+        #theme-toggle { padding: 8px 12px; font-size: 12px; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -2367,6 +2368,51 @@ function toggleAvailableChecklist(viewId, button) {
   if (label) label.textContent = expanded ? 'Hide Checklist' : 'Show Checklist';
 }
 </script>
+
+<style id="gynecology-consent-print-refinement">
+/* Keep the Gynecology surgical consent checklist structured like Obstetrics:
+   bold procedure heading on its own line, followed by the risk list. */
+#form3-view .checkbox-list .checkbox-label strong {
+  display: block !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  font-weight: 700 !important;
+}
+#form3-view .checkbox-list .checkbox-label .gyn-procedure-risk-line {
+  display: block !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  font-weight: 600 !important;
+}
+/* Match the free-text procedure entry to the Diagnosis field typography. */
+#form3-view #form3-procedure-manual {
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  color: #343a40 !important;
+  text-decoration: none !important;
+}
+@media print {
+  #form3-view .checkbox-list .checkbox-label strong,
+  #form3-view .checkbox-list .checkbox-label .gyn-procedure-risk-line {
+    font-family: inherit !important;
+    font-size: 14px !important;
+  }
+  #form3-view #form3-procedure-manual {
+    font-family: inherit !important;
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    color: #343a40 !important;
+    text-decoration: none !important;
+  }
+}
+</style>
+
 </head>
 <body>
     <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
@@ -2457,8 +2503,9 @@ No history of any Major/Minor surgical procedure
 FAMILY HISTORY: Not Significant
 
 ON EXAMINATION:
-Seen by DR.
-&#x9;DR.
+Seen by 
+DR.
+DR.
 PIO: Nil
 T: Normal
 Pulse:  bpm
@@ -2550,8 +2597,9 @@ No history of any Major/Minor surgical procedure
 FAMILY HISTORY: Not Significant
 
 ON EXAMINATION:
-Seen by DR.
-&#x9;DR.
+Seen by 
+DR.
+DR.
 PIO: Nil
 T: Normal
 Pulse:  bpm
@@ -3104,6 +3152,13 @@ Chest X-Ray (PA)</textarea>
                     </div>
                 </div>
 
+            <!-- Procedure Type: exactly one choice may be selected -->
+            <div class="procedure-type-group" role="group" aria-label="Procedure Type">
+                <strong>Procedure Type:</strong>
+                <label class="procedure-type-option"><input type="checkbox" name="procedure-type-2" value="Elective"> Elective</label>
+                <label class="procedure-type-option"><input type="checkbox" name="procedure-type-2" value="Emergency"> Emergency</label>
+            </div>
+
                 <div class="flex-row">
                     <div class="input-group">
                         <label>Explained by:</label>
@@ -3141,7 +3196,7 @@ Chest X-Ray (PA)</textarea>
             <div class="procedure-indication-block" style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 35px;">
                 <div class="input-group" style="width: 100%;">
                     <label style="min-width: 100px;">Procedure:</label>
-                    <input type="text" class="inline-input" style="width: 100%;" placeholder="Type or write procedure...">
+                    <input type="text" id="form2-procedure-manual" class="inline-input" style="width: 100%;" placeholder="Type or write procedure...">
                 </div>
 
                 <div class="no-print-dropdown" style="text-align: left; margin-bottom: 0; margin-top: 10px;">
@@ -3666,6 +3721,13 @@ Transfusion Reaction</strong><br>
                         <input type="text" id="complain_3" style="width: 100%;">
                     </div>
                 </div>
+
+            <!-- Procedure Type: exactly one choice may be selected -->
+            <div class="procedure-type-group" role="group" aria-label="Procedure Type">
+                <strong>Procedure Type:</strong>
+                <label class="procedure-type-option"><input type="checkbox" name="procedure-type-3" value="Elective"> Elective</label>
+                <label class="procedure-type-option"><input type="checkbox" name="procedure-type-3" value="Emergency"> Emergency</label>
+            </div>
 
                 <div class="flex-row">
                     <div class="input-group">
@@ -4835,7 +4897,7 @@ Transfusion Reaction</strong><br>
                 items.sort((a, b) => {
                     const getName = (item) => {
                         const strong = item.querySelector('.checkbox-label strong');
-                        return strong ? strong.textContent.replace(/\s+/g, ' ').trim().replace(/:$/, '') : '';
+                        return strong ? strong.textContent.replace(/\s+/g, ' ').trim().split(':', 1)[0].trim() : '';
                     };
                     const aName = getName(a);
                     const bName = getName(b);
@@ -5249,7 +5311,7 @@ Transfusion Reaction</strong><br>
             )
             .filter(item => {
                 const cb = item.querySelector('input[type="checkbox"]');
-                return cb && cb.checked;
+                return cb && cb.checked && cb.id !== 'f1-c53';
             })
             // Preserve the exact order in which the options were selected.
             .sort((a, b) => {
@@ -5363,8 +5425,14 @@ Transfusion Reaction</strong><br>
         function printActiveForm(viewId) {
             const view = document.getElementById(viewId);
             const checkboxes = view.querySelectorAll('.checkbox-item');
+            const procedureTypeOptions = view.querySelectorAll('.procedure-type-option');
             const isObstetricConsent = viewId === 'form1-view';
             const formattedSelectedPoints = [];
+
+            procedureTypeOptions.forEach(option => {
+                const control = option.querySelector('input[type="checkbox"]');
+                if (!control || !control.checked) option.classList.add('hide-for-print');
+            });
 
             // For Forms 2 and 3, format each selected checklist point for print:
             // +2pt for the selected point, with only the name before ":" bold
@@ -5377,6 +5445,13 @@ Transfusion Reaction</strong><br>
                         if (formatted) formattedSelectedPoints.push(formatted);
                     }
                 });
+            } else {
+                const additionalRemarksItem = view.querySelector('#f1-c53')?.closest('.checkbox-item');
+                const additionalRemarksCheckbox = additionalRemarksItem?.querySelector('input[type="checkbox"]');
+                if (additionalRemarksCheckbox && additionalRemarksCheckbox.checked) {
+                    const formatted = formatSelectedPointForPrint(additionalRemarksItem);
+                    if (formatted) formattedSelectedPoints.push(formatted);
+                }
             }
 
             // For Obstetric Consent, create one combined English paragraph
@@ -5388,7 +5463,12 @@ Transfusion Reaction</strong><br>
                 // The individual selected points are replaced in print by
                 // the combined summary above.
                 checkboxes.forEach(item => {
-                    item.classList.add('hide-for-print');
+                    const cb = item.querySelector('input[type="checkbox"]');
+                    if (cb && cb.id === 'f1-c53' && cb.checked) {
+                        cb.classList.add('hide-for-print');
+                    } else {
+                        item.classList.add('hide-for-print');
+                    }
                 });
             } else {
                 checkboxes.forEach(item => {
@@ -5445,6 +5525,7 @@ Transfusion Reaction</strong><br>
                     const cb = item.querySelector('input[type="checkbox"]');
                     if (cb) cb.classList.remove('hide-for-print');
                 });
+                procedureTypeOptions.forEach(option => option.classList.remove('hide-for-print'));
 
                 createdSpans.forEach(item => {
                     item.span.remove();
@@ -5984,83 +6065,454 @@ Transfusion Reaction</strong><br>
 </div>
 <script id="obstetric-history-proforma-copy">
 (() => {
-  const field = document.getElementById('obstetric-history-copytext');
-  const status = document.getElementById('obstetric-copy-status');
-  const directLink = document.getElementById('obstetric-history-direct-copy');
-  const button = document.getElementById('copy-obstetric-history');
   const copiedPopup = document.getElementById('history-proforma-copied-popup');
   let popupTimeout;
   function showCopiedPopup(event) {
     if (!copiedPopup) return;
-    const cursorX = event && Number.isFinite(event.clientX) ? event.clientX : window.innerWidth / 2;
-    const cursorY = event && Number.isFinite(event.clientY) ? event.clientY : window.innerHeight / 2;
-    copiedPopup.style.left = Math.min(cursorX + 12, window.innerWidth - 115) + 'px';
-    copiedPopup.style.top = Math.min(cursorY + 12, window.innerHeight - 48) + 'px';
+    const x = event && Number.isFinite(event.clientX) ? event.clientX : window.innerWidth / 2;
+    const y = event && Number.isFinite(event.clientY) ? event.clientY : window.innerHeight / 2;
+    copiedPopup.style.left = Math.max(8, Math.min(x + 12, window.innerWidth - 125)) + 'px';
+    copiedPopup.style.top = Math.max(8, Math.min(y + 12, window.innerHeight - 48)) + 'px';
     copiedPopup.classList.add('show');
     clearTimeout(popupTimeout);
     popupTimeout = setTimeout(() => copiedPopup.classList.remove('show'), 1100);
   }
-  if (!field) return;
-
-  async function copyProforma(event) {
-    if (event) event.preventDefault();
-    try {
-      await navigator.clipboard.writeText(field.value);
-      if (status) status.textContent = 'Obstetric History Proforma copied to clipboard.';
-    } catch (err) {
-      field.focus();
-      field.select();
-      field.setSelectionRange(0, field.value.length);
-      const ok = document.execCommand('copy');
-      if (status) status.textContent = ok ? 'Obstetric History Proforma copied to clipboard.' : 'Text selected. Please copy manually.';
+  function legacyCopy(text) {
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    temp.setAttribute('readonly', '');
+    temp.style.position = 'fixed';
+    temp.style.left = '-9999px';
+    temp.style.top = '0';
+    temp.style.fontSize = '16px';
+    document.body.appendChild(temp);
+    temp.focus({ preventScroll: true });
+    temp.select();
+    temp.setSelectionRange(0, temp.value.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    temp.blur();
+    temp.remove();
+    return ok;
+  }
+  function copyText(text) {
+    // execCommand is deliberately attempted synchronously inside the tap/click
+    // handler; this is the most compatible path for iOS Safari and Android browsers.
+    if (legacyCopy(text)) return Promise.resolve(true);
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(() => true).catch(() => false);
     }
+    return Promise.resolve(false);
   }
-
-  if (directLink) directLink.addEventListener('click', async (event) => {
-    event.preventDefault();
-    await copyProforma(event);
-    showCopiedPopup(event);
-  });
-  if (button) button.addEventListener('click', copyProforma);
-
-  const gyneDirectLink = document.getElementById('gynecology-history-direct-copy');
-  const gyneField = document.getElementById('gynecology-history-copytext');
-  const gyneStatus = document.getElementById('gynecology-copy-status');
-  if (gyneDirectLink && gyneField) {
-    gyneDirectLink.addEventListener('click', async (event) => {
-      event.preventDefault();
-      try {
-        await navigator.clipboard.writeText(gyneField.value);
-        if (gyneStatus) gyneStatus.textContent = 'Gynecology History Proforma copied to clipboard.';
-      } catch (err) {
-        gyneField.focus();
-        gyneField.select();
-        gyneField.setSelectionRange(0, gyneField.value.length);
-        const copied = document.execCommand('copy');
-        if (gyneStatus) gyneStatus.textContent = copied ? 'Gynecology History Proforma copied to clipboard.' : 'Text selected. Please copy manually.';
-      }
-      showCopiedPopup(event);
-    });
+  function attachCopy(linkId, buttonId, fieldId, statusId, label) {
+    const field = document.getElementById(fieldId);
+    const status = document.getElementById(statusId);
+    if (!field) return;
+    const handler = async (event) => {
+      if (event) event.preventDefault();
+      const ok = await copyText(field.value);
+      if (status) status.textContent = ok ? label + ' copied to clipboard.' : 'Copy was blocked by the browser. Please select the text and copy manually.';
+      if (ok) showCopiedPopup(event);
+      else { field.focus({ preventScroll: true }); field.select(); field.setSelectionRange(0, field.value.length); }
+    };
+    const link = document.getElementById(linkId);
+    const button = document.getElementById(buttonId);
+    if (link) link.addEventListener('click', handler);
+    if (button) button.addEventListener('click', handler);
   }
-
-  const gyneButton = document.getElementById('copy-gynecology-history');
-  if (gyneField && gyneButton) {
-    gyneButton.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(gyneField.value);
-        if (gyneStatus) gyneStatus.textContent = 'Gynecology History Proforma copied to clipboard.';
-      } catch (err) {
-        gyneField.focus();
-        gyneField.select();
-        gyneField.setSelectionRange(0, gyneField.value.length);
-        const copied = document.execCommand('copy');
-        if (gyneStatus) gyneStatus.textContent = copied ? 'Gynecology History Proforma copied to clipboard.' : 'Text selected. Please copy manually.';
-      }
-    });
-  }
+  attachCopy('obstetric-history-direct-copy', 'copy-obstetric-history', 'obstetric-history-copytext', 'obstetric-copy-status', 'Obstetric History Proforma');
+  attachCopy('gynecology-history-direct-copy', 'copy-gynecology-history', 'gynecology-history-copytext', 'gynecology-copy-status', 'Gynecology History Proforma');
 })();
 </script>
 
+
+
+<style id="requested-navigation-and-procedure-updates">
+  @media screen {
+    #global-section-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px clamp(10px, 2vw, 22px);
+      background: rgba(255, 248, 250, .96);
+      border-bottom: 1px solid #efd5e1;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    body.dark-mode #global-section-topbar {
+      background: rgba(25, 39, 43, .96);
+      border-bottom-color: #3a5352;
+    }
+    #global-section-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    #global-section-tabs a {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 7px 11px;
+      border: 1px solid #efd5e1;
+      border-radius: 999px;
+      color: #80566d;
+      background: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #global-section-tabs a[aria-current="page"] {
+      color: #fff;
+      background: #a64d78;
+      border-color: #a64d78;
+    }
+    body.dark-mode #global-section-tabs a {
+      color: #e6f1ed;
+      background: #202f33;
+      border-color: #3a5352;
+    }
+    body.dark-mode #global-section-tabs a[aria-current="page"] {
+      color: #fff;
+      background: #286e68;
+      border-color: #286e68;
+    }
+    #theme-toggle { flex: 0 0 auto; white-space: nowrap; }
+    .procedure-type-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 0 0 14px;
+      padding: 10px 13px;
+      border: 1px solid #efd5e1;
+      border-radius: 10px;
+      color: #552d42;
+      background: #fffafd;
+    }
+    .procedure-type-option {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .procedure-type-option input { accent-color: #a64d78; }
+    body.dark-mode .procedure-type-group {
+      color: #f1f3f5;
+      background: #202f33;
+      border-color: #3a5352;
+    }
+
+    /* Match Procedure Type typography to the patient-detail fields. */
+    #form2-view .procedure-type-group,
+    #form3-view .procedure-type-group {
+      font-family: inherit !important;
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      line-height: 1.4 !important;
+      text-transform: uppercase !important;
+      letter-spacing: normal !important;
+    }
+    #form2-view .procedure-type-group strong,
+    #form3-view .procedure-type-group strong,
+    #form2-view .procedure-type-option,
+    #form3-view .procedure-type-option {
+      font-family: inherit !important;
+      font-size: 14px !important;
+      line-height: 1.4 !important;
+      text-transform: uppercase !important;
+    }
+    #form2-view .procedure-type-option,
+    #form3-view .procedure-type-option {
+      font-weight: 400 !important;
+    }
+  }
+  @media print {
+    #global-section-topbar { display: none !important; }
+    .procedure-type-option input { display: none !important; }
+    #form2-view .procedure-type-group,
+    #form3-view .procedure-type-group,
+    #form2-view .procedure-type-group strong,
+    #form3-view .procedure-type-group strong,
+    #form2-view .procedure-type-option,
+    #form3-view .procedure-type-option {
+      font-family: inherit !important;
+      font-size: 14px !important;
+      font-weight: 400 !important;
+      line-height: 1.4 !important;
+      text-transform: uppercase !important;
+      letter-spacing: normal !important;
+    }
+  }
+  @media screen and (max-width: 700px) {
+    #global-section-topbar { align-items: flex-start; gap: 8px; padding: 8px; }
+    #global-section-tabs a { font-size: 11px; padding: 7px 9px; }
+    #theme-toggle { padding: 7px 9px; font-size: 11px; }
+  }
+</style>
+
+<script id="requested-navigation-and-procedure-behavior">
+(() => {
+  const tabItems = [
+    ['#obs-consent', 'Obstetrics Consent'],
+    ['#obs-surgery', 'Obstetrics Surgical Consent'],
+    ['#gyn-surgery', 'Gynecology Surgical Consent'],
+    ['#notes-menu', 'Notes'],
+    ['#investigation-chart', 'Investigation Chart'],
+    ['#ultrasound-ga', 'Ultrasound GA'],
+    ['#history-taking', 'History Proforma']
+  ];
+
+  function rootSection(hash) {
+    if (hash === '#obstetric-history-proforma' || hash === '#gynecology-history-proforma') return '#history-taking';
+    return tabItems.some(([href]) => href === hash) ? hash : null;
+  }
+
+  function buildTopbar() {
+    if (document.getElementById('global-section-topbar')) return;
+    const toggle = document.getElementById('theme-toggle');
+    const bar = document.createElement('div');
+    bar.id = 'global-section-topbar';
+    const nav = document.createElement('nav');
+    nav.id = 'global-section-tabs';
+    nav.setAttribute('aria-label', 'Main sections');
+    tabItems.forEach(([href, label]) => {
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      nav.appendChild(link);
+    });
+    bar.appendChild(nav);
+    if (toggle) bar.appendChild(toggle);
+    document.body.insertBefore(bar, document.body.firstChild);
+    updateActiveTab();
+  }
+
+  function updateActiveTab() {
+    const current = rootSection(location.hash || '#main');
+    document.querySelectorAll('#global-section-tabs a').forEach(link => {
+      if (link.getAttribute('href') === current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function refreshProcedureText(viewId, fieldId) {
+    const view = document.getElementById(viewId);
+    const field = document.getElementById(fieldId);
+    if (!view || !field) return;
+    const selected = Array.from(view.querySelectorAll('.checkbox-list .checkbox-item input[type="checkbox"]'))
+      .filter(cb => cb.checked)
+      .filter(cb => {
+        const label = cb.closest('.checkbox-item')?.querySelector('.checkbox-label strong')?.textContent || '';
+        return !/^\s*(?:High-risk\s+Surgery|High-risk\s+Procedure|Additional\s+Remarks\s*\/\s*Medical\s+Condition)\s*:/i.test(label.trim());
+      })
+      .sort((a, b) => Number(a.dataset.procedureSelectionOrder || 0) - Number(b.dataset.procedureSelectionOrder || 0))
+      .map(cb => {
+        const strong = cb.closest('.checkbox-item')?.querySelector('.checkbox-label strong');
+        if (!strong) return '';
+        const fullText = strong.textContent.replace(/\s+/g, ' ').trim();
+        // The checklist heading is the procedure name; everything after the
+        // first colon describes risks and must not enter the free-text field.
+        return (fullText.includes(':') ? fullText.split(':', 1)[0] : fullText).trim();
+      })
+      .filter(Boolean);
+    field.value = selected.join(' + ');
+  }
+
+  function formatSurgicalChecklistForPrint(viewId, datasetFlag) {
+    const view = document.getElementById(viewId);
+    if (!view || view.dataset[datasetFlag] === 'true') return;
+    view.dataset[datasetFlag] = 'true';
+    view.querySelectorAll('.checkbox-list .checkbox-item .checkbox-label strong').forEach(strong => {
+      const original = strong.textContent.replace(/\s+/g, ' ').trim();
+      const colon = original.indexOf(':');
+      if (colon < 0) return;
+      const heading = original.slice(0, colon).trim();
+      const risks = original.slice(colon + 1).trim();
+      if (!heading || !risks) return;
+      strong.textContent = heading + ':';
+      const riskLine = document.createElement('span');
+      riskLine.className = 'gyn-procedure-risk-line';
+      riskLine.textContent = risks;
+      strong.insertAdjacentElement('afterend', riskLine);
+      // Remove the source line break after the English heading so the risk
+      // description and Gujarati explanation retain the compact existing layout.
+      let nextNode = riskLine.nextSibling;
+      while (nextNode && nextNode.nodeType === Node.TEXT_NODE && !nextNode.textContent.trim()) {
+        const following = nextNode.nextSibling;
+        nextNode.remove();
+        nextNode = following;
+      }
+      if (nextNode && nextNode.nodeType === Node.ELEMENT_NODE && nextNode.tagName === 'BR') {
+        nextNode.remove();
+      }
+    });
+  }
+
+  function setupProcedureSelection(viewId, fieldId) {
+    const view = document.getElementById(viewId);
+    if (!view || view.dataset.procedureOrderReady === 'true') return;
+    view.dataset.procedureOrderReady = 'true';
+    let sequence = 0;
+    view.querySelectorAll('.checkbox-list .checkbox-item input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) cb.dataset.procedureSelectionOrder = String(++sequence);
+        else delete cb.dataset.procedureSelectionOrder;
+        refreshProcedureText(viewId, fieldId);
+      });
+    });
+    refreshProcedureText(viewId, fieldId);
+  }
+
+  function setupProcedureType(viewId) {
+    const view = document.getElementById(viewId);
+    if (!view) return;
+    const choices = Array.from(view.querySelectorAll('.procedure-type-option input[type="checkbox"]'));
+    choices.forEach(choice => choice.addEventListener('change', () => {
+      if (choice.checked) choices.forEach(other => { if (other !== choice) other.checked = false; });
+    }));
+  }
+
+  function clearConsentForms() {
+    ['form1-view', 'form2-view', 'form3-view'].forEach(viewId => {
+      const view = document.getElementById(viewId);
+      if (!view) return;
+      view.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]), textarea').forEach(field => { field.value = ''; });
+      view.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+        delete cb.dataset.procedureSelectionOrder;
+        cb.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      view.querySelectorAll('.checkbox-item').forEach(item => {
+        item.classList.remove('selected-highlight', 'hide-for-print');
+        item.style.order = '9999';
+      });
+      view.querySelectorAll('.autocomplete-list').forEach(list => { list.innerHTML = ''; list.style.display = 'none'; });
+      view.classList.remove('checklist-expanded');
+      view.querySelectorAll('.checklist-toggle').forEach(button => {
+        button.setAttribute('aria-checked', 'false');
+        const label = button.querySelector('.checklist-toggle-label');
+        if (label) label.textContent = 'Show Checklist';
+      });
+      view.querySelectorAll('.procedure-type-option').forEach(option => option.classList.remove('hide-for-print'));
+    });
+    if (typeof window.resetSurgicalIndications === 'function') window.resetSurgicalIndications();
+  }
+
+  let previousRoot = rootSection(location.hash || '#main');
+  window.addEventListener('hashchange', () => {
+    const nextRoot = rootSection(location.hash || '#main');
+    if (previousRoot !== nextRoot && (previousRoot !== null || nextRoot !== null)) clearConsentForms();
+    previousRoot = nextRoot;
+    updateActiveTab();
+  });
+
+  function initialize() {
+    buildTopbar();
+    formatSurgicalChecklistForPrint('form2-view', 'obsChecklistFormatted');
+    formatSurgicalChecklistForPrint('form3-view', 'gynChecklistFormatted');
+    setupProcedureSelection('form2-view', 'form2-procedure-manual');
+    setupProcedureSelection('form3-view', 'form3-procedure-manual');
+    setupProcedureType('form2-view');
+    setupProcedureType('form3-view');
+    updateActiveTab();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize);
+  else initialize();
+})();
+</script>
+
+
+
+<style id="latest-procedure-label-and-gujarati-print-fixes">
+/* Make PROCEDURE TYPE: identical to the DIAGNOSIS: form label. */
+#form2-view .procedure-type-group > strong,
+#form3-view .procedure-type-group > strong {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #495057 !important;
+  text-transform: uppercase !important;
+  letter-spacing: normal !important;
+  line-height: 1.2 !important;
+  margin: 0 0 2px 0 !important;
+}
+@media print {
+  #form2-view .procedure-type-group > strong,
+  #form3-view .procedure-type-group > strong {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    color: #495057 !important;
+    text-transform: uppercase !important;
+    letter-spacing: normal !important;
+    line-height: 1.2 !important;
+    margin: 0 0 2px 0 !important;
+  }
+  /* Gujarati consent descriptions should remain regular weight in Obstetrics. */
+  #form1-view .obstetric-print-summary .gujarati-summary {
+    font-weight: 400 !important;
+  }
+  /* Keep Gynecology English risk text and Gujarati explanation tightly joined. */
+  #form3-view .checkbox-list .checkbox-label {
+    line-height: 1.15 !important;
+  }
+  #form3-view .checkbox-list .checkbox-label strong,
+  #form3-view .checkbox-list .checkbox-label .gyn-procedure-risk-line {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1.15 !important;
+  }
+  #form3-view .checkbox-list .checkbox-label .gyn-procedure-risk-line {
+    display: block !important;
+  }
+}
+</style>
+
+
+<style id="obstetrics-surgical-checklist-heading-risk-line-print">
+/* Match Obstetrics Surgical Consent checklist structure to Gynecology:
+   procedure name on its own line, followed by its associated risks. */
+#form2-view .checkbox-list .checkbox-label strong,
+#form2-view .checkbox-list .checkbox-label .gyn-procedure-risk-line {
+  display: block !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+}
+#form2-view .checkbox-list .checkbox-label strong {
+  font-weight: 700 !important;
+}
+#form2-view .checkbox-list .checkbox-label .gyn-procedure-risk-line {
+  font-weight: 700 !important;
+  text-transform: none !important;
+  color: #343a40 !important;
+  text-decoration: none !important;
+}
+@media print {
+  #form2-view .checkbox-list .checkbox-label strong,
+  #form2-view .checkbox-list .checkbox-label .gyn-procedure-risk-line {
+    display: block !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+</style>
 </body>
 </html>
 
@@ -6114,6 +6566,41 @@ Transfusion Reaction</strong><br>
   body.dark-mode #main-view .consent-link:hover::after,
   body.dark-mode #main-view .consent-link:focus-visible::after {
     color: #48c69a !important;
+  }
+}
+</style>
+
+<style id="history-proforma-dark-arrows-green">
+@media screen {
+  body.dark-mode #history-taking-view .consent-link::after,
+  body.dark-mode #history-taking-view .consent-link:hover::after,
+  body.dark-mode #history-taking-view .consent-link:focus-visible::after {
+    color: #48c69a !important;
+  }
+}
+</style>
+
+<style id="obstetrics-surgical-consent-uniform-compact-spacing">
+/* Make every Obstetrics Surgical Consent checklist item as compact and
+   consistent as Gynecology: procedure heading, English risks, then Gujarati. */
+@media print {
+  #form2-view .checkbox-list .checkbox-item .checkbox-label {
+    line-height: 1.15 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #form2-view .checkbox-list .checkbox-item .checkbox-label strong,
+  #form2-view .checkbox-list .checkbox-item .checkbox-label .gyn-procedure-risk-line {
+    display: block !important;
+    line-height: 1.15 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #form2-view .checkbox-list .checkbox-item .checkbox-label br {
+    display: none !important;
+    line-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 }
 </style>
