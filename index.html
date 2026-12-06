@@ -2413,6 +2413,155 @@ function toggleAvailableChecklist(viewId, button) {
 }
 </style>
 
+
+<style id="requested-visual-refinements-dec-2026">
+@media screen {
+  /* The Gynecology procedure field follows the active theme. */
+  body.dark-mode #form3-view #form3-procedure-manual {
+    color: #f1f3f5 !important;
+    caret-color: #f1f3f5 !important;
+  }
+
+  /* Match Notes, Ultrasound GA and History Proforma headings to consent titles. */
+  #notes-menu-view .main-menu-card h2,
+  #ultrasound-ga-view .uga-shell h2,
+  #history-taking-view .uga-shell h2,
+  #obstetric-history-proforma-view .uga-shell h2,
+  #gynecology-history-proforma-view .uga-shell h2 {
+    font-family: 'Manrope', 'DM Sans', 'Helvetica Neue', Arial, sans-serif !important;
+    font-size: clamp(20px, 2.5vw, 27px) !important;
+    font-weight: 800 !important;
+    letter-spacing: -.025em !important;
+    line-height: 1.35 !important;
+    text-transform: uppercase;
+  }
+
+  /* Keep the Notes title aligned with the consent heading treatment. */
+  #notes-menu-view .main-menu-card h2 {
+    color: #552d42;
+  }
+  body.dark-mode #notes-menu-view .main-menu-card h2 {
+    color: #f1f3f5 !important;
+  }
+
+  /* Theme-aware fourth calculator field for the live gestational age. */
+  #ultrasound-ga-view .uga-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+  }
+  #ultrasound-ga-view .uga-current-age {
+    display: flex;
+    align-items: center;
+    min-height: 45px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #e3a8c1;
+    border-radius: 12px;
+    background: var(--input-bg, #fff);
+    color: var(--text-color, #333);
+    font: inherit;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  body.dark-mode #ultrasound-ga-view .uga-current-age {
+    background: #252c35 !important;
+    color: #f8f9fa !important;
+    border-color: #596575 !important;
+  }
+
+  /* Use the dark-mode green accent for the back arrows on both clinical notes. */
+  body.dark-mode #bt-note-view .back-btn,
+  body.dark-mode #induction-note-view .back-btn {
+    color: #e7f0ed !important;
+  }
+  body.dark-mode #bt-note-view .back-btn::first-letter,
+  body.dark-mode #induction-note-view .back-btn::first-letter {
+    color: #48c69a !important;
+  }
+  body.dark-mode #bt-note-view .back-btn:hover,
+  body.dark-mode #induction-note-view .back-btn:hover {
+    color: #ffffff !important;
+  }
+}
+@media screen and (max-width: 700px) {
+  #ultrasound-ga-view .uga-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media screen and (max-width: 480px) {
+  #ultrasound-ga-view .uga-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+</style>
+
+
+<style id="ultrasound-ga-field-alignment-fix">
+@media screen {
+  /* Reserve equal label height so all four controls share one baseline. */
+  #ultrasound-ga-view .uga-grid {
+    align-items: stretch !important;
+  }
+  #ultrasound-ga-view .uga-field {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    min-width: 0;
+  }
+  #ultrasound-ga-view .uga-field > label {
+    display: flex !important;
+    align-items: flex-end !important;
+    min-height: 2.75em !important;
+    line-height: 1.35 !important;
+    margin: 0 0 7px !important;
+  }
+  #ultrasound-ga-view .uga-field > input,
+  #ultrasound-ga-view .uga-field > .uga-date-entry,
+  #ultrasound-ga-view .uga-field > output {
+    height: 54px !important;
+    min-height: 54px !important;
+    max-height: 54px !important;
+    box-sizing: border-box !important;
+    margin-top: 0 !important;
+  }
+  #ultrasound-ga-view .uga-field > .uga-date-entry > input,
+  #ultrasound-ga-view .uga-field > .uga-date-entry > .uga-calendar-button {
+    height: 54px !important;
+    min-height: 54px !important;
+    box-sizing: border-box !important;
+  }
+  #ultrasound-ga-view .uga-field > output {
+    display: flex !important;
+    align-items: center !important;
+  }
+}
+</style>
+
+
+<style id="center-notes-selection-links">
+/* Center the Transfusion Note and Induction Note selectors like the History Taking Proforma actions. */
+#notes-menu-view .main-menu-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+#notes-menu-view .main-menu-card > .link-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: min(100%, 640px) !important;
+  margin-inline: auto !important;
+}
+#notes-menu-view .main-menu-card > .link-group > .consent-link {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+</style>
 </head>
 <body>
     <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
@@ -2671,12 +2820,16 @@ Chest X-Ray (PA)</textarea>
             </div>
           </div>
           <div class="uga-field">
-            <label for="uga-weeks">Gestational age at scan (weeks)</label>
+            <label for="uga-weeks">Ultrasound Maturity</label>
             <input type="number" id="uga-weeks" min="0" max="45" step="1" placeholder="e.g. 18">
           </div>
           <div class="uga-field">
             <label for="uga-days">Additional days</label>
             <input type="number" id="uga-days" min="0" max="6" step="1">
+          </div>
+          <div class="uga-field uga-current-age-field">
+            <label for="uga-current-age">Gestational Age</label>
+            <output id="uga-current-age" class="uga-current-age" aria-live="polite">—</output>
           </div>
         </div>
         <div class="uga-actions">
@@ -2703,7 +2856,6 @@ Chest X-Ray (PA)</textarea>
             <a href="#main" class="back-btn">&larr; Back to Main Menu</a>
         </div>
         <div class="main-menu-card">
-            <h1>Department of Obstetrics & Gynecology</h1>
             <h2>Notes</h2>
             
             <div class="heartbeat-stage" aria-label="Mother and child with animated ECG heart line">
@@ -2741,7 +2893,7 @@ Chest X-Ray (PA)</textarea>
 
         <div class="form-container" id="pdf-content-1">
             <div class="header">
-                <div class="title">CONSENT:</div>
+                <div class="title">CONSENT</div>
                 
                 <div class="flex-row">
                     <div class="input-group">
@@ -3127,7 +3279,7 @@ Chest X-Ray (PA)</textarea>
 
         <div class="form-container" id="pdf-content-2">
             <div class="header">
-                <div class="title">PROCEDURE CONSENT:</div>
+                <div class="title">PROCEDURE CONSENT</div>
                 
                 <div class="flex-row">
                     <div class="input-group">
@@ -3701,7 +3853,7 @@ Transfusion Reaction</strong><br>
 
         <div class="form-container" id="pdf-content-3">
             <div class="header">
-                <div class="title">SURGERY CONSENT:</div>
+                <div class="title">SURGERY CONSENT</div>
                 
                 <div class="flex-row">
                     <div class="input-group">
@@ -4712,6 +4864,7 @@ Transfusion Reaction</strong><br>
           const weeksEl = document.getElementById('uga-weeks');
           const daysEl = document.getElementById('uga-days');
           const resultEl = document.getElementById('uga-result');
+          const currentAgeEl = document.getElementById('uga-current-age');
 
           const parseDMY = value => {
             const match = /^([0-3]\d)\/([0-1]\d)\/(\d{4})$/.exec(value.trim());
@@ -4730,6 +4883,7 @@ Transfusion Reaction</strong><br>
           const calculate = () => {
             const scanDate = parseDMY(dateEl.value);
             if (!scanDate || weeksEl.value === '') {
+              currentAgeEl.textContent = '—';
               resultEl.innerHTML = '<p>Please enter the scan date in DD/MM/YYYY format and the gestational age.</p>'; return;
             }
             const today = new Date(); today.setHours(0,0,0,0);
@@ -4738,15 +4892,17 @@ Transfusion Reaction</strong><br>
             const weeks = Number(weeksEl.value), days = Number(daysEl.value || 0);
             if (scanDate > today || !Number.isInteger(weeks) || weeks < 0 || weeks > 45 ||
                 !Number.isInteger(days) || days < 0 || days > 6) {
+              currentAgeEl.textContent = '—';
               resultEl.innerHTML = '<p>Please check the values. Scan date must not be in the future; days must be 0–6.</p>'; return;
             }
             const total = weeks*7+days+elapsed;
-            if (total < 0 || total > 315) { resultEl.innerHTML='<p>Calculated gestational age is outside the expected range. Please verify the entries.</p>'; return; }
+            if (total < 0 || total > 315) { currentAgeEl.textContent = '—'; resultEl.innerHTML='<p>Calculated gestational age is outside the expected range. Please verify the entries.</p>'; return; }
             const todayWeeks=Math.floor(total/7), todayDays=total%7;
             const edd=new Date(scanDate); edd.setDate(edd.getDate()+280-(weeks*7+days));
             const fmt=d=>d.toLocaleDateString(undefined,{day:'2-digit',month:'long',year:'numeric'});
             const trimester=todayWeeks<14?'First trimester':todayWeeks<28?'Second trimester':'Third trimester';
-            resultEl.innerHTML=`<p>Gestational age today</p><div class="big">${todayWeeks} weeks ${todayDays} days</div><p><strong>Estimated due date:</strong> ${fmt(edd)}</p><p><strong>Trimester:</strong> ${trimester}</p><p><strong>Days elapsed since scan:</strong> ${elapsed}</p>`;
+            currentAgeEl.textContent = `${todayWeeks} weeks ${todayDays} days`;
+            resultEl.innerHTML=`<p><strong>Estimated due date:</strong> ${fmt(edd)}</p><p><strong>Trimester:</strong> ${trimester}</p><p><strong>Days elapsed since scan:</strong> ${elapsed}</p>`;
           };
 
           // Format DD/MM/YYYY while allowing normal editing and deletion.
@@ -4801,6 +4957,7 @@ Transfusion Reaction</strong><br>
           });
           document.getElementById('uga-clear').addEventListener('click',()=>{
             dateEl.value=''; datePickerEl.value=''; weeksEl.value=''; daysEl.value='';
+            currentAgeEl.textContent='—';
             resultEl.innerHTML='<p>Enter the ultrasound date and gestational age reported on that scan.</p>';
           });
         })();
@@ -5892,45 +6049,6 @@ Transfusion Reaction</strong><br>
   .form-view .form-container label { line-height: 1.45; }
 }
 </style>
-<script id="clinical-current-section-indicator-v1">
-(() => {
-  const labels = {
-    '#obs-consent':'Obstetrics Consent',
-    '#obs-surgery':'Obstetrics Surgical Consents',
-    '#gyn-surgery':'Gynecology Surgical Consents',
-    '#bt-note':'Transfusion Note',
-    '#induction-note':'Induction Note',
-    '#ultrasound-ga':'Ultrasound GA Calculator',
-    '#investigation-chart':'Investigation Chart',
-    '#notes-menu':'Clinical Notes'
-  };
-  function refreshClinicalIndicator() {
-    const hash = location.hash || '#main';
-    const label = labels[hash];
-    document.querySelectorAll('.clinical-current-section').forEach(el => el.remove());
-    if (!label) return;
-    let target = null;
-    if (hash === '#obs-consent') target = document.querySelector('#form1-view .top-nav');
-    else if (hash === '#obs-surgery') target = document.querySelector('#form2-view .top-nav');
-    else if (hash === '#gyn-surgery') target = document.querySelector('#form3-view .top-nav');
-    else if (hash === '#bt-note') target = document.querySelector('#bt-note-view .top-nav');
-    else if (hash === '#induction-note') target = document.querySelector('#induction-note-view .top-nav');
-    else if (hash === '#ultrasound-ga') target = document.querySelector('#ultrasound-ga-view .top-nav');
-    else if (hash === '#notes-menu') target = document.querySelector('#notes-menu-view .notes-menu-top-nav');
-    if (!target) return;
-    const badge = document.createElement('span');
-    badge.className = 'clinical-current-section';
-    badge.textContent = label;
-    badge.setAttribute('aria-label', 'Current section: ' + label);
-    target.appendChild(badge);
-  }
-  window.addEventListener('hashchange', () => requestAnimationFrame(refreshClinicalIndicator));
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refreshClinicalIndicator);
-  else refreshClinicalIndicator();
-})();
-</script>
-
-
 <style id="mobile-responsive-layout-fix">
 /* Phone/tablet layout safety: screen only; deliberately leaves print styles untouched. */
 @media screen and (max-width: 768px) {
@@ -6601,6 +6719,41 @@ Transfusion Reaction</strong><br>
     line-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+}
+</style>
+
+
+<style id="uga-heading-white-in-dark-mode">
+@media screen {
+  body.dark-mode #ultrasound-ga-view .uga-shell h2 {
+    color: #ffffff !important;
+  }
+}
+</style>
+
+<style id="notes-menu-arrows-dark-mode-accent">
+@media screen {
+  /* Match the Notes menu launch arrows to the green accent in Dark Mode. */
+  body.dark-mode #notes-menu-view .consent-link::after,
+  body.dark-mode #notes-menu-view .consent-link:hover::after,
+  body.dark-mode #notes-menu-view .consent-link:focus-visible::after {
+    color: #48c69a !important;
+  }
+}
+</style>
+
+
+<style id="unified-light-mode-section-heading-color">
+/* Light mode only: align these section headings with the CONSENT,
+   PROCEDURE CONSENT and SURGERY CONSENT title color. Dark mode is untouched. */
+@media screen {
+  body:not(.dark-mode) #notes-menu-view .main-menu-card h2,
+  body:not(.dark-mode) #ultrasound-ga-view .uga-shell h2,
+  body:not(.dark-mode) #history-taking-view .uga-shell h2,
+  body:not(.dark-mode) #obstetric-history-proforma-view .uga-shell h2,
+  body:not(.dark-mode) #gynecology-history-proforma-view .uga-shell h2 {
+    color: #552d42 !important;
   }
 }
 </style>
