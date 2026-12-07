@@ -750,7 +750,352 @@
             }
         }
 
-        /* =========================================
+
+        /* Obstetric Consent header: paired columns matching the requested print layout.
+           Date, Age and Period of Gestation begin at the same horizontal position. */
+        #form1-view .obstetric-consent-header .obstetric-meta-row {
+            display: grid;
+            grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+            column-gap: 22px;
+            align-items: end;
+            margin-bottom: 14px;
+        }
+        #form1-view .obstetric-consent-header .input-group {
+            min-width: 0;
+            display: flex;
+            align-items: flex-end;
+            gap: 7px;
+        }
+        #form1-view .obstetric-consent-header .input-group label {
+            flex: 0 0 112px;
+            white-space: nowrap;
+        }
+        #form1-view .obstetric-consent-header .obstetric-right-field label {
+            flex: 0 0 132px;
+        }
+        #form1-view .obstetric-consent-header .input-group {
+            width: 100%;
+            box-sizing: border-box;
+        }
+        #form1-view .obstetric-consent-header .input-group input {
+            flex: 1 1 0% !important;
+            width: 0 !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+        #form1-view .obstetric-consent-header .obstetric-right-field input {
+            flex: 1 1 0% !important;
+            width: 0 !important;
+            max-width: none !important;
+            min-width: 0 !important;
+        }
+
+        @media print {
+            #form1-view .obstetric-consent-header .obstetric-meta-row {
+                display: grid !important;
+                grid-template-columns: minmax(0, 60fr) minmax(0, 40fr) !important;
+                column-gap: 18px !important;
+                margin-bottom: 10px !important;
+            }
+            #form1-view .obstetric-consent-header .input-group {
+                min-width: 0 !important;
+                gap: 4px !important;
+            }
+            #form1-view .obstetric-consent-header .input-group label {
+                flex: 0 0 105px !important;
+                font-size: 11px !important;
+            }
+            #form1-view .obstetric-consent-header .obstetric-right-field label {
+                flex: 0 0 126px !important;
+            }
+            #form1-view .obstetric-consent-header .input-group {
+                width: 100% !important;
+                box-sizing: border-box !important;
+            }
+            #form1-view .obstetric-consent-header .input-group input {
+                flex: 1 1 0% !important;
+                width: 0 !important;
+                max-width: none !important;
+                min-width: 0 !important;
+                box-sizing: border-box !important;
+                font-size: 12px !important;
+            }
+            #form1-view .obstetric-consent-header .obstetric-right-field input {
+                flex: 0 0 115px !important;
+                width: 115px !important;
+                max-width: 115px !important;
+            }
+        }
+        @media screen and (max-width: 600px) {
+            #form1-view .obstetric-consent-header .obstetric-meta-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 10px;
+            }
+            #form1-view .obstetric-consent-header .input-group label,
+            #form1-view .obstetric-consent-header .obstetric-right-field label {
+                flex-basis: 132px;
+            }
+        }
+
+        
+        @media print {
+            #form1-view .obstetric-consent-header .input-group .temp-span {
+                display: block !important;
+                flex: 1 1 0% !important;
+                width: 0 !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+                font-weight: 400 !important;
+                font-family: inherit !important;
+                text-align: left !important;
+            }
+            #form1-view .obstetric-consent-header .obstetric-right-field .temp-span {
+                flex: 1 1 0% !important;
+                width: 0 !important;
+                min-width: 0 !important;
+                max-width: none !important;
+            }
+        }
+
+
+        /* Obstetrics Surgical Consent header: same paired-column layout as finalized Form 1. */
+        #form2-view .obstetric-surgery-consent-header .obstetric-surgery-meta-row {
+            display: grid;
+            grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+            column-gap: 22px;
+            align-items: end;
+            margin-bottom: 14px;
+        }
+        #form2-view .obstetric-surgery-consent-header .input-group {
+            min-width: 0;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            gap: 7px;
+            box-sizing: border-box;
+        }
+        #form2-view .obstetric-surgery-consent-header .input-group label {
+            flex: 0 0 112px;
+            white-space: nowrap;
+        }
+        #form2-view .obstetric-surgery-consent-header .obstetric-surgery-right-field label {
+            flex: 0 0 132px;
+        }
+        #form2-view .obstetric-surgery-consent-header .input-group input {
+            flex: 1 1 0% !important;
+            width: 0 !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        @media print {
+            #form2-view .obstetric-surgery-consent-header {
+                padding-bottom: 10px !important;
+                margin-bottom: 15px !important;
+            }
+            #form2-view .obstetric-surgery-consent-header .obstetric-surgery-meta-row {
+                display: grid !important;
+                grid-template-columns: minmax(0, 60fr) minmax(0, 40fr) !important;
+                column-gap: 18px !important;
+                margin-bottom: 10px !important;
+            }
+            #form2-view .obstetric-surgery-consent-header .input-group {
+                min-width: 0 !important;
+                width: 100% !important;
+                gap: 4px !important;
+                box-sizing: border-box !important;
+            }
+            #form2-view .obstetric-surgery-consent-header .input-group label {
+                flex: 0 0 105px !important;
+                font-size: 11px !important;
+            }
+            #form2-view .obstetric-surgery-consent-header .obstetric-surgery-right-field label {
+                flex: 0 0 126px !important;
+            }
+            #form2-view .obstetric-surgery-consent-header .input-group .temp-span {
+                display: block !important;
+                flex: 1 1 0% !important;
+                width: 0 !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+                font-weight: 400 !important;
+                font-family: inherit !important;
+                text-align: left !important;
+            }
+            #form2-view .obstetric-surgery-consent-header .procedure-type-group {
+                margin-top: 2px !important;
+                margin-bottom: 10px !important;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            #form2-view .obstetric-surgery-consent-header .obstetric-surgery-meta-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 10px;
+            }
+            #form2-view .obstetric-surgery-consent-header .input-group label,
+            #form2-view .obstetric-surgery-consent-header .obstetric-surgery-right-field label {
+                flex-basis: 132px;
+            }
+        }
+
+
+        /* Gynecology Surgical Consent: mirror the approved Obstetrics Surgical Consent header. */
+        #form3-view .gyne-surgery-consent-header .gyne-surgery-meta-row {
+            display: grid;
+            grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+            column-gap: 22px;
+            align-items: end;
+            margin-bottom: 14px;
+        }
+        #form3-view .gyne-surgery-consent-header .input-group {
+            min-width: 0;
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            gap: 7px;
+            box-sizing: border-box;
+        }
+        #form3-view .gyne-surgery-consent-header .input-group label {
+            flex: 0 0 112px;
+            white-space: nowrap;
+        }
+        #form3-view .gyne-surgery-consent-header .gyne-surgery-right-field label {
+            flex: 0 0 126px;
+        }
+        #form3-view .gyne-surgery-consent-header .input-group input {
+            flex: 1 1 0% !important;
+            width: 0 !important;
+            max-width: none !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+        #form3-view .gyne-surgery-consent-header .gyne-procedure-type-inline {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            flex-wrap: nowrap !important;
+            gap: 7px !important;
+            min-width: 0 !important;
+            margin: 0 0 1px 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            color: inherit !important;
+            box-sizing: border-box !important;
+            grid-column: 2;
+            justify-self: start;
+        }
+        #form3-view .gyne-surgery-consent-header .gyne-procedure-type-inline > strong {
+            flex: 0 0 auto !important;
+            white-space: nowrap !important;
+            margin: 0 !important;
+        }
+        #form3-view .gyne-surgery-consent-header .gyne-procedure-type-inline .procedure-type-option {
+            flex: 0 0 auto !important;
+            white-space: nowrap !important;
+            gap: 3px !important;
+            margin: 0 !important;
+        }
+
+        @media print {
+            #form3-view .gyne-surgery-consent-header {
+                padding-bottom: 10px !important;
+                margin-bottom: 15px !important;
+            }
+            #form3-view .gyne-surgery-consent-header .gyne-surgery-meta-row {
+                display: grid !important;
+                grid-template-columns: minmax(0, 60fr) minmax(0, 40fr) !important;
+                column-gap: 18px !important;
+                margin-bottom: 10px !important;
+            }
+            #form3-view .gyne-surgery-consent-header .input-group {
+                min-width: 0 !important;
+                width: 100% !important;
+                gap: 4px !important;
+                box-sizing: border-box !important;
+            }
+            #form3-view .gyne-surgery-consent-header .input-group label {
+                flex: 0 0 105px !important;
+                font-size: 11px !important;
+            }
+            #form3-view .gyne-surgery-consent-header .gyne-surgery-right-field label {
+                flex: 0 0 126px !important;
+            }
+            #form3-view .gyne-surgery-consent-header .input-group .temp-span {
+                display: block !important;
+                flex: 1 1 0% !important;
+                width: 0 !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+                font-weight: 400 !important;
+                font-family: inherit !important;
+                text-align: left !important;
+            }
+            #form3-view .gyne-surgery-consent-header .gyne-procedure-type-inline {
+                display: flex !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                align-items: center !important;
+                flex-wrap: nowrap !important;
+                gap: 5px !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+                background: transparent !important;
+                grid-column: 2 !important;
+                justify-self: start !important;
+            }
+            #form3-view .gyne-surgery-consent-header .gyne-procedure-type-inline > strong,
+            #form3-view .gyne-surgery-consent-header .gyne-procedure-type-inline .procedure-type-option {
+                font-size: 10px !important;
+                line-height: 1.2 !important;
+                white-space: nowrap !important;
+            }
+            #form3-view .gyne-surgery-consent-header .gyne-procedure-type-inline > strong {
+                /* Match the Date/Age label column so the selected value
+                   begins exactly where their underlined values begin. */
+                flex: 0 0 126px !important;
+                width: 126px !important;
+                min-width: 126px !important;
+                box-sizing: border-box !important;
+            }
+            #form3-view .gyne-surgery-consent-header .gyne-procedure-print-value {
+                flex: 1 1 0% !important;
+                width: 0 !important;
+                min-width: 0 !important;
+                margin: 0 !important;
+                font-weight: 400 !important;
+                text-align: left !important;
+                box-sizing: border-box !important;
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            #form3-view .gyne-surgery-consent-header .gyne-surgery-meta-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 10px;
+            }
+            #form3-view .gyne-surgery-consent-header .input-group label,
+            #form3-view .gyne-surgery-consent-header .gyne-surgery-right-field label {
+                flex-basis: 132px;
+            }
+            #form3-view .gyne-surgery-consent-header .gyne-procedure-type-inline {
+                flex-wrap: wrap !important;
+                grid-column: 1 !important;
+            }
+        }
+
+/* =========================================
            PRINT SPECIFIC STYLES
            ========================================= */
         @media print {
@@ -2612,6 +2957,9 @@ function toggleAvailableChecklist(viewId, button) {
         <div class="uga-actions">
           <a class="consent-link" href="#history-taking" id="obstetric-history-direct-copy" style="text-decoration:none;">Obstetric History Proforma</a>
           <a class="consent-link" href="#history-taking" id="gynecology-history-direct-copy" style="text-decoration:none;">Gynecology History Proforma</a>
+          <a class="consent-link" href="#history-taking" id="postop-abdominal-direct-copy" style="text-decoration:none;">Postoperative Abdominal Surgery Proforma</a>
+          <a class="consent-link" href="#history-taking" id="postpartum-vaginal-direct-copy" style="text-decoration:none;">Postpartum (Vaginal Delivery) Proforma</a>
+          <a class="consent-link" href="#history-taking" id="postop-vaginal-direct-copy" style="text-decoration:none;">Postoperative Vaginal Surgery Proforma</a>
         </div>
       </section>
     </div>
@@ -2796,6 +3144,143 @@ Chest X-Ray (PA)</textarea>
 </section>
     </div>
 
+
+    <!-- Additional copy-ready postoperative and postpartum proformas -->
+    <textarea id="postop-abdominal-copytext" readonly style="position:absolute;left:-10000px;top:0;">Age: Years
+
+P A L
+
+Postoperative Day: 
+
+Name of Surgery:
+
+Patient Came for Suture Removal
+Patient Came for Dressing
+
+Seen By
+Dr.
+Dr. 
+
+PIO: Nil
+T: Normal
+Pulse:  bpm
+Blood Pressure:  mmHg
+Respiratory System: Bilateral Air-entry Present
+Cardiovascular System: S1 S2 Heart Sounds Heard
+
+Per Abdominal Examination:
+All Suture Removal Done
+Stitch-line Healthy
+No Pus
+No Discharge
+No Induration
+
+Per Speculum Examination: 
+Not Done
+
+Per Vaginal Examination:
+Not Done
+
+Advice:
+Maintain Hygiene 
+High Protein Diet
+T. Iron 1-0-0 for 30 Days.
+T. Calcium 0-1-0 for 30 Days.
+T. MVBC 1-0-1 for 30 Days.
+T. Vitamin C 1-1-1 for 30 Days.
+Neosporin Powder for Local Application.
+Follow up in Gynecology OPD SOS.
+
+Swab from Wound Discharge Sent.
+T. Augmentin 1-0-1 for 5 Days.
+T. Metro 1-0-1 for 5 Days.
+T. Pantop 1-0-1 for 5 Days.
+Follow in Gynec OPD after days with Swab Culture- Sensitivity Report.</textarea>
+
+    <textarea id="postpartum-vaginal-copytext" readonly style="position:absolute;left:-10000px;top:0;">Age: Years 
+
+P A L
+
+Postpartum Day: 
+
+Patient Came for Post-partum visit
+Patient Came for Dressing
+
+Seen By
+Dr.
+Dr. 
+
+PIO: Nil
+T: Normal
+Pulse:  bpm
+Blood Pressure:  mmHg
+Respiratory System: Bilateral Air-entry Present
+Cardiovascular System: S1 S2 Heart Sounds Heard
+
+Per Abdominal Examination:
+Uterus Postpartum Size, Well involuted.
+
+Per Vaginal Examination:
+Episiotomy site- well healed and approximated.
+No Pus
+No discharge
+No Induration
+Uterus Postpartum size, well involuted.
+
+Advice:
+Maintain Hygiene 
+High Protein Diet
+Betadine Ointment for local site application.
+T. Iron 1-0-0 for 30 Days.
+T. Calcium 0-1-0 for 30 Days.
+T. MVBC 1-0-1 for 30 Days.
+T. Vitamin C 1-1-1 for 30 Days.
+Follow up in Gynecology OPD SOS.
+
+Swab from Wound Discharge Sent.
+T. Augmentin 1-0-1 for 5 Days.
+T. Metro 1-0-1 for 5 Days.
+T. Pantop 1-0-1 for 5 Days.
+Follow in Gynecolgy OPD after days with Swab Culture- Sensitivity Report.</textarea>
+
+    <textarea id="postop-vaginal-copytext" readonly style="position:absolute;left:-10000px;top:0;">Age: Years
+
+P A L
+
+Postoperative Day: 
+
+Name of Surgery: Vaginal Hysterectomy
+
+Patient Came for routine post-operative visit
+
+Seen By
+Dr.
+Dr. 
+
+PIO: Nil
+T: Normal
+Pulse:  bpm
+Blood Pressure:  mmHg
+Respiratory System: Bilateral Air-entry Present
+Cardiovascular System: S1 S2 Heart Sounds Heard
+
+Per Abdominal Examination:
+
+Per Speculum Examination: 
+Vault Healthy.
+No Pus, discharge or induration.
+
+Per Vaginal Examination:
+Vault intact, healthy and well suspended.
+
+Advice:
+High Protein Diet
+T. Iron 1-0-0 for 30 Days.
+T. Calcium 0-1-0 for 30 Days.
+T. MVBC 1-0-1 for 30 Days.
+T. Vitamin C 1-1-1 for 30 Days.
+Follow up in Gynecology OPD SOS.</textarea>
+
     <!-- ==========================================
          INVESTIGATION CHART PRINT VIEW
          The two supplied JPGs are embedded directly in this HTML.
@@ -2892,36 +3377,39 @@ Chest X-Ray (PA)</textarea>
         </div>
 
         <div class="form-container" id="pdf-content-1">
-            <div class="header">
+            <div class="header obstetric-consent-header">
                 <div class="title">CONSENT</div>
-                
-                <div class="flex-row">
-                    <div class="input-group">
-                        <label>Patient Name:</label>
-                        <input type="text" id="patient_name_1">
-                    </div>
-                    <div class="input-group" style="flex: 0.5;">
-                        <label>Age:</label>
-                        <input type="text" id="age_1">
-                    </div>
-                    <div class="input-group">
-                        <label>Period of Gestation:</label>
-                        <input type="text" id="gestation_1">
-                    </div>
-                </div>
-                
-                <div class="flex-row">
-                    <div class="input-group">
-                        <label>Complain of:</label>
-                        <input type="text" id="complain_1">
-                    </div>
+
+                <div class="obstetric-meta-row">
                     <div class="input-group">
                         <label>Explained by:</label>
                         <input type="text" id="explained_by_1">
                     </div>
-                    <div class="input-group">
+                    <div class="input-group obstetric-right-field">
                         <label>Date:</label>
                         <input type="date" id="date_1">
+                    </div>
+                </div>
+
+                <div class="obstetric-meta-row">
+                    <div class="input-group">
+                        <label>Patient Name:</label>
+                        <input type="text" id="patient_name_1">
+                    </div>
+                    <div class="input-group obstetric-right-field">
+                        <label>Age (Years):</label>
+                        <input type="text" id="age_1">
+                    </div>
+                </div>
+
+                <div class="obstetric-meta-row">
+                    <div class="input-group">
+                        <label>Complain of:</label>
+                        <input type="text" id="complain_1">
+                    </div>
+                    <div class="input-group obstetric-right-field">
+                        <label>Period of Gestation:</label>
+                        <input type="text" id="gestation_1">
                     </div>
                 </div>
             </div>
@@ -3278,48 +3766,47 @@ Chest X-Ray (PA)</textarea>
         </div>
 
         <div class="form-container" id="pdf-content-2">
-            <div class="header">
+            <div class="header obstetric-surgery-consent-header">
                 <div class="title">PROCEDURE CONSENT</div>
-                
-                <div class="flex-row">
-                    <div class="input-group">
-                        <label>Patient Name:</label>
-                        <input type="text" id="patient_name_2">
-                    </div>
-                    <div class="input-group" style="flex: 0.5;">
-                        <label>Age:</label>
-                        <input type="text" id="age_2">
-                    </div>
-                    <div class="input-group">
-                        <label>Period of Gestation:</label>
-                        <input type="text" id="gestation_2">
-                    </div>
-                </div>
-                
-                <div class="flex-row" style="margin-bottom: 20px;">
-                    <!-- Diagnosis is now full width -->
-                    <div class="input-group" style="width: 100%; flex: 100%;">
-                        <label>Diagnosis:</label>
-                        <input type="text" id="complain_2" style="width: 100%;">
-                    </div>
-                </div>
 
-            <!-- Procedure Type: exactly one choice may be selected -->
-            <div class="procedure-type-group" role="group" aria-label="Procedure Type">
-                <strong>Procedure Type:</strong>
-                <label class="procedure-type-option"><input type="checkbox" name="procedure-type-2" value="Elective"> Elective</label>
-                <label class="procedure-type-option"><input type="checkbox" name="procedure-type-2" value="Emergency"> Emergency</label>
-            </div>
-
-                <div class="flex-row">
+                <div class="obstetric-surgery-meta-row">
                     <div class="input-group">
                         <label>Explained by:</label>
                         <input type="text" id="explained_by_2">
                     </div>
-                    <div class="input-group">
+                    <div class="input-group obstetric-surgery-right-field">
                         <label>Date:</label>
                         <input type="date" id="date_2">
                     </div>
+                </div>
+
+                <div class="obstetric-surgery-meta-row">
+                    <div class="input-group">
+                        <label>Patient Name:</label>
+                        <input type="text" id="patient_name_2">
+                    </div>
+                    <div class="input-group obstetric-surgery-right-field">
+                        <label>Age (Years):</label>
+                        <input type="text" id="age_2">
+                    </div>
+                </div>
+
+                <div class="obstetric-surgery-meta-row">
+                    <div class="input-group">
+                        <label>Diagnosis:</label>
+                        <input type="text" id="complain_2">
+                    </div>
+                    <div class="input-group obstetric-surgery-right-field">
+                        <label>Period of Gestation:</label>
+                        <input type="text" id="gestation_2">
+                    </div>
+                </div>
+
+                <!-- Procedure Type: exactly one choice may be selected -->
+                <div class="procedure-type-group" role="group" aria-label="Procedure Type">
+                    <strong>Procedure Type:</strong>
+                    <label class="procedure-type-option"><input type="checkbox" name="procedure-type-2" value="Elective"> Elective</label>
+                    <label class="procedure-type-option"><input type="checkbox" name="procedure-type-2" value="Emergency"> Emergency</label>
                 </div>
             </div>
 
@@ -3852,43 +4339,40 @@ Transfusion Reaction</strong><br>
         </div>
 
         <div class="form-container" id="pdf-content-3">
-            <div class="header">
+            <div class="header gyne-surgery-consent-header">
                 <div class="title">SURGERY CONSENT</div>
-                
-                <div class="flex-row">
-                    <div class="input-group">
-                        <label>Patient Name:</label>
-                        <input type="text" id="patient_name_3">
-                    </div>
-                    <div class="input-group" style="flex: 0.5;">
-                        <label>Age:</label>
-                        <input type="text" id="age_3">
-                    </div>                         
-                </div>
 
-                <div class="flex-row" style="margin-bottom: 20px;">
-                    <!-- Diagnosis is now full width -->
-                    <div class="input-group" style="width: 100%; flex: 100%;">
-                        <label>Diagnosis:</label>
-                        <input type="text" id="complain_3" style="width: 100%;">
-                    </div>
-                </div>
-
-            <!-- Procedure Type: exactly one choice may be selected -->
-            <div class="procedure-type-group" role="group" aria-label="Procedure Type">
-                <strong>Procedure Type:</strong>
-                <label class="procedure-type-option"><input type="checkbox" name="procedure-type-3" value="Elective"> Elective</label>
-                <label class="procedure-type-option"><input type="checkbox" name="procedure-type-3" value="Emergency"> Emergency</label>
-            </div>
-
-                <div class="flex-row">
+                <div class="gyne-surgery-meta-row">
                     <div class="input-group">
                         <label>Explained by:</label>
                         <input type="text" id="explained_by_3">
                     </div>
-                    <div class="input-group">
+                    <div class="input-group gyne-surgery-right-field">
                         <label>Date:</label>
                         <input type="date" id="date_3">
+                    </div>
+                </div>
+
+                <div class="gyne-surgery-meta-row">
+                    <div class="input-group">
+                        <label>Patient Name:</label>
+                        <input type="text" id="patient_name_3">
+                    </div>
+                    <div class="input-group gyne-surgery-right-field">
+                        <label>Age (Years):</label>
+                        <input type="text" id="age_3">
+                    </div>
+                </div>
+
+                <div class="gyne-surgery-meta-row gyne-surgery-final-row">
+                    <div class="input-group">
+                        <label>Diagnosis:</label>
+                        <input type="text" id="complain_3">
+                    </div>
+                    <div class="procedure-type-group gyne-procedure-type-inline gyne-procedure-right-column" role="group" aria-label="Procedure Type">
+                        <strong>Procedure Type:</strong>
+                        <label class="procedure-type-option"><input type="checkbox" name="procedure-type-3" value="Elective"> Elective</label>
+                        <label class="procedure-type-option"><input type="checkbox" name="procedure-type-3" value="Emergency"> Emergency</label>
                     </div>
                 </div>
             </div>
@@ -5585,6 +6069,38 @@ Transfusion Reaction</strong><br>
             const procedureTypeOptions = view.querySelectorAll('.procedure-type-option');
             const isObstetricConsent = viewId === 'form1-view';
             const formattedSelectedPoints = [];
+            const procedureTypePrintSpans = [];
+
+            // In the Gynecology Surgical Consent print header, print the
+            // selected procedure type on an underlined field beside its label.
+            if (viewId === 'form3-view') {
+                const procedureGroup = view.querySelector('.gyne-procedure-type-inline');
+                if (procedureGroup) {
+                    const selectedTypes = Array.from(
+                        procedureGroup.querySelectorAll('input[name="procedure-type-3"]:checked')
+                    ).map(input => input.value);
+                    const label = procedureGroup.querySelector('strong');
+                    const valueLine = document.createElement('span');
+                    valueLine.className = 'temp-span gyne-procedure-print-value';
+                    valueLine.textContent = selectedTypes.join(' / ');
+                    valueLine.style.display = 'block';
+                    valueLine.style.flex = '1 1 0%';
+                    valueLine.style.width = '0';
+                    valueLine.style.minWidth = '0';
+                    valueLine.style.boxSizing = 'border-box';
+                    valueLine.style.margin = '0 0 0 5px';
+                    valueLine.style.minHeight = '20px';
+                    valueLine.style.borderBottom = '1px solid #ced4da';
+                    valueLine.style.fontWeight = '400';
+                    valueLine.style.fontStyle = 'normal';
+                    valueLine.style.textAlign = 'left';
+                    if (label) label.insertAdjacentElement('afterend', valueLine);
+                    procedureTypePrintSpans.push(valueLine);
+                    procedureGroup.querySelectorAll('.procedure-type-option').forEach(option => {
+                        option.classList.add('hide-for-print');
+                    });
+                }
+            }
 
             procedureTypeOptions.forEach(option => {
                 const control = option.querySelector('input[type="checkbox"]');
@@ -5643,17 +6159,66 @@ Transfusion Reaction</strong><br>
             const createdSpans = [];
 
             inputsToConvert.forEach(input => {
-                const val = input.value;
+                let val = input.value;
                 const span = document.createElement('span');
+
+                // Print Obstetric Consent and Obstetrics Surgical Consent dates as DD/MM/YYYY.
+                if ((input.id === 'date_1' || input.id === 'date_2' || input.id === 'date_3') && val) {
+                    const dateParts = val.split('-');
+                    if (dateParts.length === 3) {
+                        val = `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}`;
+                    }
+                }
 
                 span.innerText = val ? val : "";
                 span.style.borderBottom = "1px solid #ced4da";
 
-                if (input.tagName.toLowerCase() === 'textarea') {
+                // Let Obstetric Consent header entries fill the entire
+                // remaining width of their respective columns.
+                const isObstetricHeaderField = input.closest(
+                    '.obstetric-consent-header, .obstetric-surgery-consent-header, .gyne-surgery-consent-header'
+                );
+
+                if (isObstetricHeaderField) {
+                    span.style.display = "block";
+                    span.style.flex = "1 1 0%";
+                    span.style.width = "0";
+                    span.style.minWidth = "0";
+                    span.style.maxWidth = "none";
+                    span.style.boxSizing = "border-box";
+                    span.style.margin = "0";
+                    span.style.fontWeight = "400";
+                    span.style.textAlign = "left";
+                } else if (input.tagName.toLowerCase() === 'textarea') {
                     span.style.display = "block";
                     span.style.width = "100%";
                     span.style.whiteSpace = "pre-wrap";
                     span.style.minHeight = (input.rows * 20) + "px";
+                } else if (input.id === 'induction_doctor') {
+                    // Match the doctor-entry underline's right edge to the
+                    // fixed-width examination value fields below it.
+                    span.style.display = "block";
+                    span.style.flex = "0 0 160px";
+                    span.style.width = "160px";
+                    span.style.minWidth = "160px";
+                    span.style.maxWidth = "160px";
+                    span.style.boxSizing = "border-box";
+                    span.style.margin = "0 5px";
+                    span.style.minHeight = "20px";
+                    span.style.textAlign = "left";
+                } else if (input.closest('#bt-note-view .input-group')) {
+                    // Transfusion Note: let each printed entry line occupy
+                    // the remaining width of its input group, so paired and
+                    // full-width fields finish at a consistent column edge.
+                    span.style.display = "block";
+                    span.style.flex = "1 1 0%";
+                    span.style.width = "0";
+                    span.style.minWidth = "0";
+                    span.style.maxWidth = "none";
+                    span.style.boxSizing = "border-box";
+                    span.style.margin = "0";
+                    span.style.minHeight = "20px";
+                    span.style.textAlign = "left";
                 } else {
                     span.style.display = "inline-block";
                     if (input.classList.contains('short-input')) {
@@ -5683,6 +6248,7 @@ Transfusion Reaction</strong><br>
                     if (cb) cb.classList.remove('hide-for-print');
                 });
                 procedureTypeOptions.forEach(option => option.classList.remove('hide-for-print'));
+                procedureTypePrintSpans.forEach(span => span.remove());
 
                 createdSpans.forEach(item => {
                     item.span.remove();
@@ -6240,6 +6806,9 @@ Transfusion Reaction</strong><br>
   }
   attachCopy('obstetric-history-direct-copy', 'copy-obstetric-history', 'obstetric-history-copytext', 'obstetric-copy-status', 'Obstetric History Proforma');
   attachCopy('gynecology-history-direct-copy', 'copy-gynecology-history', 'gynecology-history-copytext', 'gynecology-copy-status', 'Gynecology History Proforma');
+  attachCopy('postop-abdominal-direct-copy', null, 'postop-abdominal-copytext', null, 'Postoperative Abdominal Surgery Proforma');
+  attachCopy('postpartum-vaginal-direct-copy', null, 'postpartum-vaginal-copytext', null, 'Postpartum (Vaginal Delivery) Proforma');
+  attachCopy('postop-vaginal-direct-copy', null, 'postop-vaginal-copytext', null, 'Postoperative Vaginal Surgery Proforma');
 })();
 </script>
 
