@@ -3268,7 +3268,7 @@ Per Abdominal Examination:
 
 Per Speculum Examination: 
 Vault Healthy.
-No Pus, discharge or induration.
+No Abnormal Discharge.
 
 Per Vaginal Examination:
 Vault intact, healthy and well suspended.
@@ -3728,7 +3728,7 @@ Follow up in Gynecology OPD SOS.</textarea>
                 <div class="checkbox-item">
                     <input type="checkbox" id="f1-c53">
                     <div class="checkbox-label">
-                        <strong>ADDITIONAL REMARKS/ MEDICAL CONDITION:</strong> 
+                        <strong>Additional Remarks/ Medical Condition:</strong> 
                         <input type="text" class="inline-input" placeholder="Enter additional remarks..." style="width: 100%; margin-top: 5px;">
                     </div>
                 </div>
@@ -5498,6 +5498,13 @@ Transfusion Reaction</strong><br>
                             return;
                         }
 
+                        // Additional Remarks / Medical Condition contains a free-text
+                        // field. Do not toggle its checkbox when the card/text field is
+                        // clicked; it can be deselected only with its checkbox.
+                        if (['f1-c53', 'f2-c25', 'f3-c62'].includes(checkbox.id)) {
+                            return;
+                        }
+
                         // Preserve text highlighting/copying: a click that follows
                         // selecting text must not toggle the consent checkbox.
                         const selection = window.getSelection && window.getSelection();
@@ -6233,6 +6240,24 @@ Transfusion Reaction</strong><br>
                 span.style.fontFamily = "inherit";
                 span.style.fontSize = "inherit";
                 span.className = "temp-span";
+
+                // Additional Remarks / Medical Condition entries must print
+                // in normal weight, unlike the bold default for other fields.
+                const remarksItem = input.closest('.checkbox-item');
+                if (remarksItem && ['f1-c53', 'f2-c25', 'f3-c62'].includes(
+                    remarksItem.querySelector('input[type="checkbox"]')?.id
+                )) {
+                    // Keep the heading untouched and place the entered remarks
+                    // on a separate line beneath it in the print preview.
+                    span.style.setProperty('display', 'block', 'important');
+                    span.style.setProperty('width', '100%', 'important');
+                    span.style.setProperty('box-sizing', 'border-box', 'important');
+                    span.style.setProperty('margin', '5px 0 0', 'important');
+                    span.style.setProperty('font-weight', '400', 'important');
+                    span.style.setProperty('text-align', 'left', 'important');
+                    span.style.setProperty('white-space', 'pre-wrap', 'important');
+                    span.style.setProperty('min-height', '20px', 'important');
+                }
 
                 input.parentNode.insertBefore(span, input);
                 input.classList.add('hide-for-print');
