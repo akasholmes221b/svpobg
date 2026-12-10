@@ -2909,7 +2909,7 @@ function toggleAvailableChecklist(viewId, button) {
 </style>
 </head>
 <body>
-    <button id="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Dark mode enabled; switch to light mode">
+    <button id="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
       <span class="ios-switch-track" aria-hidden="true"><span class="ios-switch-thumb"></span></span>
       <span id="theme-toggle-label">Dark Mode</span>
     </button>
@@ -6296,9 +6296,7 @@ Transfusion Reaction</strong><br>
     <script>
         (function () {
             const toggle = document.getElementById('theme-toggle');
-            // Versioned key makes every device start with the new dark-mode default.
-            // A user's later manual choice is still remembered on that device.
-            const storageKey = 'obgyn-consents-theme-v2';
+            const storageKey = 'obgyn-consents-theme';
 
             function applyTheme(theme) {
                 const dark = theme === 'dark';
@@ -6308,9 +6306,9 @@ Transfusion Reaction</strong><br>
                 toggle.setAttribute('aria-label', dark ? 'Dark mode enabled; switch to light mode' : 'Dark mode disabled; switch to dark mode');
             }
 
-            let savedTheme = 'dark';
+            let savedTheme = 'light';
             try {
-                savedTheme = localStorage.getItem(storageKey) || 'dark';
+                savedTheme = localStorage.getItem(storageKey) || 'light';
             } catch (e) {}
 
             applyTheme(savedTheme);
