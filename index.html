@@ -2968,84 +2968,62 @@ function toggleAvailableChecklist(viewId, button) {
       <section class="uga-shell" style="max-width:760px;">
         <h2>Obstetric History Proforma</h2>
         <p class="uga-sub">Copy the template below with its line breaks preserved.</p>
-        <textarea id="obstetric-history-copytext" readonly style="width:100%;min-height:650px;box-sizing:border-box;padding:16px;border:1px solid #e3a8c1;border-radius:12px;background:var(--input-bg,#fff);color:var(--text-color,#333);font:inherit;line-height:1.55;white-space:pre-wrap;">AGE: Years
-Primi+ months days of amenorrhoea
-G P A L+ months days of amenorrhoea
-Ultrasound Maturity: weeks days (according to  weeks scan)
+        <textarea id="obstetric-history-copytext" readonly style="width:100%;min-height:650px;box-sizing:border-box;padding:16px;border:1px solid #e3a8c1;border-radius:12px;background:var(--input-bg,#fff);color:var(--text-color,#333);font:inherit;line-height:1.55;white-space:pre-wrap;">AGE: YEARS
+PRIMI+ M DOA
+G P A L+ M DOA
+UM: WK D (ACCORDING TO WEEKS' SCAN)
 
-COMPLAIN OF:
+C/O:
 
-OBSTETRIC HISTORY:
-Active Married Life: 
+O/H:
+AML:
+FTND/ YEARS/ MALE/ LIVE
+FTCS/ YEARS/ MALE/ LIVE/ INDICATION:
 
-Full Term Normal Delivery/ Years/ Live
-Full Term Cesarean Section/ Years/ Live/ Indication:
+SA/ @ MOA/ YEARS BACK/ FOLLOWED BY D & E
+IA @ MOA/ YEARS BACK/ FOLLOWED BY D & E
 
-Spontaneous Abortion/ @ Months of Amenorrhoea/ Years Back/ Followed by D & E
-Induced Abortion @ Months of Amenorrhoea/ Years Back/ Followed by D & E
+PTVD/ YEARS/ MALE/ LIVE/
+PTCS/ YEARS/ MALE/ LIVE/ INDICATION:
 
-Preterm Vaginal Delivery/ Years/ Live/
-Preterm Cesarean Section/ Years/ Live/ Indication:
+M/H:
+LMP:
+EDD:
 
-MENSTRUAL HISTORY:
-Last Menstrual Period:
-Expected Date of Delivery:
+P/M/H:
+3-4 DAYS/ 28-30 DAYS
+REGULAR
+MODERATE
+PAINLESS
 
-PAST MENSTRUAL HISTORY:
-3-4 Days/ 28-30 Days Regular/ Moderate/ Painless
+P/H: NO HISTORY OF HYPERTENSION/ THYROID DISORDERS/ TUBERCULOSIS/ CARDIAC DISEASE/ RENAL DISEASE/ JAUNDICE/ EPILEPSY; NO HISTORY OF ANY MAJOR/MINOR SURGICAL PROCEDURE
 
-PAST SURGICAL/ MEDICAL HISTORY: No history of Hypertension/ Thyroid Disorders/ Tuberculosis/ Cardiac Disease/ Renal Disease/ Jaundice/ Epilepsy
-No history of any Major/Minor surgical procedure
+F/H: NOT SIGNIFICANT
 
-FAMILY HISTORY: Not Significant
-
-ON EXAMINATION:
-Seen by 
-DR.
-DR.
-PIO: Nil
-T: Normal
-Pulse:  bpm
-Blood Pressure:  mmHg
-Respiratory System: Bilateral Air-entry Present
-Cardiovascular System: S1 S2 Heart Sounds Heard
+O/E:
+S/B DR.
+    DR.
+PIO: NIL
+T: NORMAL
+P: BPM
+BP: MMHG
+RS: BLAE PRESENT
+CVS: S1 S2 HEARD
 P/A:
-
 P/V:
 
-Advice:
+ADVICE:
 RANC
-Hematinics
-Tablet Folic Acid 1-0-0 for Days.
-Tablet Iron 1-0-1 for Days.
-Tablet Calcium 0-1-0 for Days.
-Follow up after Days in Gynecology OPD on Tuesday/ Friday.
+HEMATINICS
+DFMC EXPLAINED
+S/O LABOR EXPLAINED
+FOLLOW UP AFTER DAYS IN GYNECOLOGY OPD ON TUESDAY/ FRIDAY.
 
-
-Investigations:
-USG Fetus: 
-
-Complete Blood Count
-Blood Grouping and Rh Typing
-
-Serum TSH, Free T3, Free T4
-
-OGTT
-FBS
-PPBS
-HbA1C
-
-Urine Routine Micro
-Urine Culture-Sensitivity
-Urine for Albumin
-
-Renal Function Test
-Liver Function Test
-Coagulation Profile
-
-HIV
-HBsAg
-HCV</textarea>
+TREATMENT:
+TABLET FOLIC ACID 1-0-0 FOR DAYS.
+TABLET IRON 1-0-1 FOR DAYS.
+TABLET CALCIUM 0-1-0 FOR DAYS.
+PROTEIN POWDER 2 TSP BD.</textarea>
         <div class="uga-actions"><button type="button" id="copy-obstetric-history">Copy Proforma</button><span id="obstetric-copy-status" aria-live="polite"></span></div>
       </section>
     </div>
@@ -3054,232 +3032,175 @@ HCV</textarea>
       <section class="uga-shell" style="max-width:760px;">
 <h2>Gynecology History Proforma</h2>
 <p class="uga-sub">Copy the template below with its line breaks preserved.</p>
-<textarea id="gynecology-history-copytext" readonly style="width:100%;min-height:650px;box-sizing:border-box;padding:16px;border:1px solid #e3a8c1;border-radius:12px;background:var(--input-bg,#fff);color:var(--text-color,#333);font:inherit;line-height:1.55;white-space:pre-wrap;">AGE: Years
+<textarea id="gynecology-history-copytext" readonly style="width:100%;min-height:650px;box-sizing:border-box;padding:16px;border:1px solid #e3a8c1;border-radius:12px;background:var(--input-bg,#fff);color:var(--text-color,#333);font:inherit;line-height:1.55;white-space:pre-wrap;">AGE: YEARS
 P A L
 
-COMPLAIN OF:
+C/O:
 
-OBSTETRIC HISTORY:
-Full Term Normal Delivery/ Years/ Live
-Full Term Cesarean Section/ Years/ Live/ Indication:
+O/H:
 
-Spontaneous Abortion/ @ Months of Amenorrhoea/ Years Back/ Followed by D & E
-Induced Abortion @ Months of Amenorrhoea/ Years Back/ Followed by D & E
+FTND/ YEARS/ MALE/ LIVE
+FTCS/ YEARS/ MALE/ LIVE/ INDICATION:
 
-Preterm Vaginal Delivery/ Years/ Live/
-Preterm Cesarean Section/ Years/ Live/ Indication:
+SA/ @ MOA/ YEARS BACK/ FOLLOWED BY D & E
+IA @ MOA/ YEARS BACK/ FOLLOWED BY D & E
+
+PTVD/ YEARS/ MALE/ LIVE/
+PTCS/ YEARS/ MALE/ LIVE/ INDICATION:
 
 PRESENT MENSTRUAL HISTORY:
-Age of Menarche: Years
-Last Menstrual Period:
-3-4 Days/ 28-30 Days 
-Regular/ 
-Moderate/
-No History of Clot Passage
-Not Foul smelling 
-Painless
+AGE OF MENARCHE: YEARS
+LMP:
+3-4 DAYS/ 28-30 DAYS
+REGULAR
+MODERATE
+PAINLESS
+NO HISTORY OF CLOT PASSAGE
+NOT FOUL SMELLING
 
 PAST MENSTRUAL HISTORY:
-3-4 Days/ 28-30 Days 
-Regular/ 
-Moderate/
-No History of Clot Passage
-Not Foul smelling  
-Painless
+3-4 DAYS/ 28-30 DAYS
+REGULAR
+MODERATE
+PAINLESS
+NO HISTORY OF CLOT PASSAGE
+NOT FOUL SMELLING
 
-PAST SURGICAL/ MEDICAL HISTORY: No history of Hypertension/ Thyroid Disorders/ Tuberculosis/ Cardiac Disease/ Renal Disease/ Jaundice/ Epilepsy
+P/H: NO HISTORY OF HYPERTENSION/ THYROID DISORDERS/ TUBERCULOSIS/ CARDIAC DISEASE/ RENAL DISEASE/ JAUNDICE/ EPILEPSY; NO HISTORY OF ANY MAJOR/MINOR SURGICAL PROCEDURE
 
-No history of any Major/Minor surgical procedure
+F/H: NOT SIGNIFICANT
 
-FAMILY HISTORY: Not Significant
-
-ON EXAMINATION:
-Seen by 
-DR.
-DR.
-PIO: Nil
-T: Normal
-Pulse:  bpm
-Blood Pressure:  mmHg
-Respiratory System: Bilateral Air-entry Present
-Cardiovascular System: S1 S2 Heart Sounds Heard
+O/E:
+S/B DR.
+    DR.
+PIO: NIL
+T: NORMAL
+P: BPM
+BP: MMHG
+RS: BLAE PRESENT
+CVS: S1 S2 HEARD
 P/A:
-
 P/S:
-
 P/V:
 
-Advice:
-
-Follow up after Days in Gynecology OPD on Tuesday/ Friday.
-
-Investigations:
-Complete Blood Count
-Blood Grouping and Rh Typing
-
-Serum TSH, Free T3, Free T4
-
-OGTT
-FBS
-PPBS
-HbA1C
-
-Urine Routine Micro
-Urine Culture-Sensitivity
-
-Renal Function Test
-Liver Function Test
-Coagulation Profile
-
-HIV
-HBsAg
-HCV
-
-USG Pelvis:
-USG Whole Abdomen: 
-
-2D ECHO
-Chest X-Ray (PA)</textarea>
+ADVICE:
+FOLLOW UP AFTER DAYS IN GYNECOLOGY OPD ON TUESDAY/ FRIDAY.</textarea>
 <div class="uga-actions"><button type="button" id="copy-gynecology-history">Copy Proforma</button><span id="gynecology-copy-status" aria-live="polite"></span></div>
 </section>
     </div>
 
 
     <!-- Additional copy-ready postoperative and postpartum proformas -->
-    <textarea id="postop-abdominal-copytext" readonly style="position:absolute;left:-10000px;top:0;">Age: Years
-
+    <textarea id="postop-abdominal-copytext" readonly style="position:absolute;left:-10000px;top:0;">AGE: YEARS
 P A L
+POSTOPERATIVE DAY:
+NAME OF SURGERY:
 
-Postoperative Day: 
+PATIENT CAME FOR SUTURE REMOVAL
+PATIENT CAME FOR DRESSING
 
-Name of Surgery:
+S/B DR.
+    DR.
+PIO: NIL
+T: NORMAL
+P: BPM
+BP: MMHG
+RS: BLAE PRESENT
+CVS: S1 S2 HEARD
+P/A: ALL SR DONE; STITCH-LINE HEALTHY; NO PUS, DISCHARGE, OR INDURATION
+P/S: NOT DONE
+P/V: NOT DONE
 
-Patient Came for Suture Removal
-Patient Came for Dressing
+ADVICE:
+MAINTAIN HYGIENE
+HIGH PROTEIN DIET
+TAKE ADEQUATE REST.
 
-Seen By
-Dr.
-Dr. 
+TREATMENT:
+T. CHYMORAL FORTE 1-1-1 FOR 15 DAYS
+T. SEPTILIN 2-2-2 FOR 15 DAYS
+T. ENZOFLAM 1-1-1 FOR 15 DAYS.
+T. PANTOP 1-0-1 FOR 15 DAYS.
+T. IRON 1-0-0 FOR 30 DAYS.
+T. CALCIUM 0-1-0 FOR 30 DAYS.
+T. MVBC 1-0-1 FOR 30 DAYS.
+T. VITAMIN C 1-1-1 FOR 30 DAYS.
+NEOSPORIN POWDER FOR LOCAL APPLICATION.
+FOLLOW UP IN GYNECOLOGY OPD SOS.
 
-PIO: Nil
-T: Normal
-Pulse:  bpm
-Blood Pressure:  mmHg
-Respiratory System: Bilateral Air-entry Present
-Cardiovascular System: S1 S2 Heart Sounds Heard
+SWAB FROM WOUND DISCHARGE SENT.
+T. AUGMENTIN 1-0-1 FOR 5 DAYS.
+T. METRO 1-0-1 FOR 5 DAYS.
+T. PANTOP 1-0-1 FOR 5 DAYS.
+FOLLOW IN GYNEC OPD AFTER DAYS WITH SWAB CULTURE- SENSITIVITY REPORT.</textarea>
 
-P/A:
-All Suture Removal Done
-Stitch-line Healthy
-No Pus
-No Discharge
-No Induration
-
-P/S: 
-Not Done
-
-P/V:
-Not Done
-
-Advice:
-Maintain Hygiene 
-High Protein Diet
-T. Iron 1-0-0 for 30 Days.
-T. Calcium 0-1-0 for 30 Days.
-T. MVBC 1-0-1 for 30 Days.
-T. Vitamin C 1-1-1 for 30 Days.
-Neosporin Powder for Local Application.
-Follow up in Gynecology OPD SOS.
-
-Swab from Wound Discharge Sent.
-T. Augmentin 1-0-1 for 5 Days.
-T. Metro 1-0-1 for 5 Days.
-T. Pantop 1-0-1 for 5 Days.
-Follow in Gynec OPD after days with Swab Culture- Sensitivity Report.</textarea>
-
-    <textarea id="postpartum-vaginal-copytext" readonly style="position:absolute;left:-10000px;top:0;">Age: Years 
-
+    <textarea id="postpartum-vaginal-copytext" readonly style="position:absolute;left:-10000px;top:0;">AGE: YEARS
 P A L
+POSTPARTUM DAY:
 
-Postpartum Day: 
+PATIENT CAME FOR POST-PARTUM VISIT
+PATIENT CAME FOR DRESSING
 
-Patient Came for Post-partum visit
-Patient Came for Dressing
+S/B DR.
+    DR.
+PIO: NIL
+T: NORMAL
+P: BPM
+BP: MMHG
+RS: BLAE PRESENT
+CVS: S1 S2 HEARD
+P/A: UTERUS POSTPARTUM SIZE, WELL INVOLUTED.
+P/V: UTERUS A/V, POSTPARTUM SIZE
+P/ VULVAL: EPISIOTOMY SITE- WELL HEALED AND APPROXIMATED
+           NO PUS, NO DISCHARGE, NO INDURATION, NO GAP.
 
-Seen By
-Dr.
-Dr. 
+ADVICE:
+MAINTAIN HYGIENE
+HIGH PROTEIN DIET
+TAKE ADEQUATE REST.
 
-PIO: Nil
-T: Normal
-Pulse:  bpm
-Blood Pressure:  mmHg
-Respiratory System: Bilateral Air-entry Present
-Cardiovascular System: S1 S2 Heart Sounds Heard
+TREATMENT:
+BETADINE OINTMENT FOR LOCAL SITE APPLICATION.
+T. IRON 1-0-0 FOR 30 DAYS.
+T. CALCIUM 0-1-0 FOR 30 DAYS.
+T. MVBC 1-0-1 FOR 30 DAYS.
+T. VITAMIN C 1-1-1 FOR 30 DAYS.
+FOLLOW UP IN GYNECOLOGY OPD SOS.
 
-P/A:
-Uterus Postpartum Size, Well involuted.
+SWAB FROM WOUND DISCHARGE SENT.
+T. AUGMENTIN 1-0-1 FOR 5 DAYS.
+T. METRO 1-0-1 FOR 5 DAYS.
+T. PANTOP 1-0-1 FOR 5 DAYS.
+FOLLOW IN GYNECOLGY OPD AFTER DAYS WITH SWAB CULTURE- SENSITIVITY REPORT.</textarea>
 
-P/V:
-Episiotomy site- well healed and approximated.
-No Pus
-No discharge
-No Induration
-Uterus Postpartum size, well involuted.
-
-Advice:
-Maintain Hygiene 
-High Protein Diet
-Betadine Ointment for local site application.
-T. Iron 1-0-0 for 30 Days.
-T. Calcium 0-1-0 for 30 Days.
-T. MVBC 1-0-1 for 30 Days.
-T. Vitamin C 1-1-1 for 30 Days.
-Follow up in Gynecology OPD SOS.
-
-Swab from Wound Discharge Sent.
-T. Augmentin 1-0-1 for 5 Days.
-T. Metro 1-0-1 for 5 Days.
-T. Pantop 1-0-1 for 5 Days.
-Follow in Gynecolgy OPD after days with Swab Culture- Sensitivity Report.</textarea>
-
-    <textarea id="postop-vaginal-copytext" readonly style="position:absolute;left:-10000px;top:0;">Age: Years
-
+    <textarea id="postop-vaginal-copytext" readonly style="position:absolute;left:-10000px;top:0;">AGE: YEARS
 P A L
+POSTOPERATIVE DAY:
+NAME OF SURGERY: VAGINAL HYSTERECTOMY
+PATIENT CAME FOR ROUTINE POST-OPERATIVE VISIT
 
-Postoperative Day: 
-
-Name of Surgery: Vaginal Hysterectomy
-
-Patient Came for routine post-operative visit
-
-Seen By
-Dr.
-Dr. 
-
-PIO: Nil
-T: Normal
-Pulse:  bpm
-Blood Pressure:  mmHg
-Respiratory System: Bilateral Air-entry Present
-Cardiovascular System: S1 S2 Heart Sounds Heard
-
+S/B DR.
+    DR.
+PIO: NIL
+T: NORMAL
+P: BPM
+BP: MMHG
+RS: BLAE+
+CVS: S1 S2 HEARD
 P/A:
+P/S: VAULT HEALTHY, NO ABNORMAL DISCHARGE.
+P/V: VAULT INTACT, HEALTHY AND WELL SUSPENDED.
 
-P/S: 
-Vault Healthy.
-No Abnormal Discharge.
-
-P/V:
-Vault intact, healthy and well suspended.
-
-Advice:
-High Protein Diet
-T. Iron 1-0-0 for 30 Days.
-T. Calcium 0-1-0 for 30 Days.
-T. MVBC 1-0-1 for 30 Days.
-T. Vitamin C 1-1-1 for 30 Days.
-Follow up in Gynecology OPD SOS.</textarea>
+ADVICE:
+MAINTAIN HYGIENE.
+PLENTY OF ORAL FLUIDS.
+HIGH PROTEIN DIET.
+TAKE ADEQUATE REST.
+T. IRON 1-0-0 FOR 30 DAYS.
+T. CALCIUM 0-1-0 FOR 30 DAYS.
+T. MVBC 1-0-1 FOR 30 DAYS.
+T. VITAMIN C 1-1-1 FOR 30 DAYS.
+FOLLOW UP IN GYNECOLOGY OPD SOS.</textarea>
 
     <!-- ==========================================
          INVESTIGATION CHART PRINT VIEW
