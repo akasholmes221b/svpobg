@@ -2944,6 +2944,7 @@ function toggleAvailableChecklist(viewId, button) {
                 <a href="#investigation-chart" class="consent-link">Investigation Chart</a>
                 <a href="#ultrasound-ga" class="consent-link">Ultrasound Gestational Age Calculator</a>
                 <a href="#history-taking" class="consent-link">History Taking Proforma</a>
+                <a href="#treatment-list" class="consent-link" style="font-family:inherit;">Treatment List</a>
             </div>
         </div>
     </div>
@@ -2963,6 +2964,232 @@ function toggleAvailableChecklist(viewId, button) {
         </div>
       </section>
     </div>
+
+    <!-- Treatment List menu and drug selection pages -->
+    <div id="treatment-list-view" style="display:none;min-height:100vh;padding:24px 16px 40px;box-sizing:border-box;">
+      <div class="top-nav" style="max-width:760px;margin:0 auto 14px;"><a href="#main" class="back-btn">&larr; Back to Main Menu</a></div>
+      <section class="uga-shell treatment-shell" style="max-width:760px;">
+        <h2>Treatment List</h2>
+        <div class="uga-actions">
+          <a class="consent-link" href="#obstetric-drugs">Obstetric Drugs</a>
+          <a class="consent-link" href="#gynecology-drugs">Gynecology Drugs</a>
+        </div>
+      </section>
+    </div>
+
+    <div id="obstetric-drugs-view" class="drug-list-view" style="display:none;min-height:100vh;padding:24px 16px 40px;box-sizing:border-box;">
+      <div class="top-nav" style="max-width:1100px;margin:0 auto 14px;"><a href="#treatment-list" class="back-btn">&larr; Back to Treatment List</a></div>
+      <section class="uga-shell drug-shell">
+        <h2>Obstetric Drugs</h2>
+        <div class="drug-toolbar"><span id="obstetric-drug-count" aria-live="polite">0 selected</span><button type="button" class="action-btn drug-copy-btn" id="copy-obstetric-drugs">Copy Selected</button></div>
+        <div id="obstetric-drug-grid" class="drug-grid" aria-label="Obstetric drugs"></div>
+        <p id="obstetric-drug-status" class="drug-status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <div id="gynecology-drugs-view" class="drug-list-view" style="display:none;min-height:100vh;padding:24px 16px 40px;box-sizing:border-box;">
+      <div class="top-nav" style="max-width:1100px;margin:0 auto 14px;"><a href="#treatment-list" class="back-btn">&larr; Back to Treatment List</a></div>
+      <section class="uga-shell drug-shell">
+        <h2>Gynecology Drugs</h2>
+        <div class="drug-toolbar"><span id="gynecology-drug-count" aria-live="polite">0 selected</span><button type="button" class="action-btn drug-copy-btn" id="copy-gynecology-drugs">Copy Selected</button></div>
+        <div id="gynecology-drug-grid" class="drug-grid" aria-label="Gynecology drugs"></div>
+        <p id="gynecology-drug-status" class="drug-status" role="status" aria-live="polite">Gynecology drug entries can be added here.</p>
+      </section>
+    </div>
+
+    <style id="treatment-drug-list-styles">
+      @media screen {
+        .drug-shell { max-width:1100px; margin:0 auto; padding:clamp(20px,4vw,38px); box-sizing:border-box; }
+        .drug-shell h2 { font-family:'Manrope','DM Sans',sans-serif; font-size:clamp(20px,2.5vw,27px); font-weight:800; text-transform:uppercase; color:#552d42; margin:0 0 8px; }
+        .drug-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:0 0 18px; }
+        .drug-toolbar > span { font-weight:700; color:#176b69; }
+        .drug-copy-btn { width:auto; min-width:150px; margin:0; }
+        .drug-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; gap:10px 12px; }
+        /* Group membership is shown only by the matching colour of each drug box.
+           The drugs themselves remain in one continuous four-column grid. */
+        .drug-option { display:flex; align-items:flex-start; gap:8px; min-width:0; padding:8px 9px; border:1px solid #e1ebe6; border-radius:9px; background:#fff; color:#29494a; font-size:14px; line-height:1.35; cursor:pointer; }
+        .drug-option input { flex:0 0 auto; margin:2px 0 0; width:16px; height:16px; accent-color:#176b69; }
+        .drug-option.pink-light { background:#fff0f5; border-color:#e8b6c9; }
+        .drug-option.pink-deeper { background:#f8dce8; border-color:#dfa0ba; }
+        .drug-option:has(input:checked) { background:#e8f5ed; border-color:#80b59d; }
+        .drug-status { min-height:1.5em; margin:14px 0 0; color:#647a7c; font-size:13px; }
+        body.dark-mode #treatment-list-view .treatment-shell,
+        body.dark-mode #obstetric-drugs-view .drug-shell,
+        body.dark-mode #gynecology-drugs-view .drug-shell {
+          background:#1b2129 !important; color:#e9ecef !important;
+          border-color:#495057 !important; box-shadow:0 8px 25px rgba(0,0,0,.35) !important;
+        }
+        body.dark-mode #treatment-list-view .treatment-shell h2,
+        body.dark-mode .drug-shell h2 { color:#f1f3f5 !important; }
+        body.dark-mode .drug-status { color:#b6c8c3 !important; }
+        body.dark-mode .drug-toolbar > span { color:#9bd8bd !important; }
+        body.dark-mode .drug-option { background:#202f33 !important; border-color:#344c4b !important; color:#e6f1ed !important; }
+        body.dark-mode .drug-option:has(input:checked) { background:#20382a !important; border-color:#3d8b5b !important; }
+        body.dark-mode .drug-option input { accent-color:#65c18b; }
+        body.dark-mode .drug-option.pink-light,
+        body.dark-mode .drug-option.pink-deeper { background:#202a31 !important; border-color:#46505b !important; }
+        body.dark-mode #treatment-list-view .consent-link {
+          background:#202f33 !important; border-color:#3a5352 !important; color:#e6f1ed !important;
+        }
+        body.dark-mode #treatment-list-view .consent-link:hover {
+          background:#29413f !important; border-color:#659d8e !important; color:#fff !important;
+        }
+        body.dark-mode .drug-list-view .back-btn,
+        body.dark-mode #treatment-list-view .back-btn {
+          background:#243b39 !important; border-color:#3b5b55 !important; color:#a9d8c8 !important;
+        }
+        body.dark-mode .drug-copy-btn { background:#198754 !important; color:#fff !important; }
+      }
+      @media screen and (max-width:520px) {
+        .drug-copy-btn { width:100%; }
+      }
+    </style>
+    <script id="treatment-drug-list-logic">
+    (() => {
+      const allObstetricEntries = [
+        ["Albendazole", "T. ALBENDAZOLE 400 MG PO STAT."], ["Azithromycin", "T. AZITHROMYCIN 500 MG 1-0-0 ⨯ DAYS."], ["Betnasol", "INJ. BETNASOL 12 MG (3 AMP) + VIT K IM TODAY, FOLLOWED BY INJECTION BETNASOL 12 MG (3 AMP) IM TOMORROW."], ["Cabergoline", "T. CABERGOLINE 0.5 MG 2 TABLET STAT PO."], ["Calcium", "T. CALCIUM 0-1-0 ⨯ DAYS."], ["Citralka", "SYRUP CITRALKA 2 TSP IN WATER TDS."], ["Cyclopam", "T. CYCLOPAM 1-0-1 ⨯ 5 DAYS."], ["Dexona", "INJ. DEXONA 6 MG IM 12 HOURLY TODAY, FOLLOWED BY 6 MG IM 12 HOURLY TOMORROW."], ["DMPA", "INJ. DMPA 150 MG IM STAT."], ["Doxyphar Plus", "T. DOXYPHAR PLUS 1-1-2 ⨯ DAYS."], ["Ecosprin", "T. ECOSPRIN 150 MG 0-0-1 ⨯ DAYS."], ["Folic Acid", "T. FOLIC ACID 1-0-0 ⨯ DAYS."], ["Fosfomycin", "FOSFOMYCIN SACHET 3 GM IN A GLASS OF WATER."], ["Grilinctus", "SYRUP GRILINCTUS 2 TSP TDS."], ["Insulin", "INJ. INSULIN S.C. IU."], ["Iron-Folic Acid", "T. IRON-FOLIC ACID 1-0-1 ⨯ DAYS."], ["Lactulose", "SYRUP LACTULOSE 15 ML IN WATER ONCE A DAY."], ["Levera", "T. LEVERA 500 MG 1-0-1 ⨯ DAYS."], ["Levocetrizine", "T. LEVOCET 5 MG 1-0-1 ⨯ DAYS."], ["Levofloxacin", "T. LEVOFLOX 500 MG 1-0-1 ⨯ DAYS."], ["Levothyroxine", "T. LEVOTHYROXINE 1-0-0 MCG BEFORE BREAKFAST ⨯ DAYS."], ["Lobet", "T. LOBET 100 MG 1-0-1 ⨯ DAYS."], ["Maintane", "INJ. MAINTANE 500 MG IM STAT."], ["Metformin", "T. METFORMIN 500 MG 1-0-1 ⨯ DAYS."], ["Methotrexate", "INJ. METHOTREXATE 50 MG/KG IM STAT. REPEAT BETA-HCG ON D4 OF FIRST DOSE."], ["Misoprost", "T. MISOPROSTOL 200 MCG BD ⨯ 3 DAYS."], ["MTP", "T. MIFE (200 MG) PO STAT TODAY (D1). FOLLOWED BY T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) AFTER 48 HOURS (D3), THEN T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) ON D4."], ["Nifedipine", "T. NIFEDIPINE MG 1-0-1 ⨯ DAYS."], ["Nitrofurantoin", "T. NITROFURANTOIN 100 MG 1-0-1 ⨯ 5 DAYS."], ["OCPs", "OC PILLS FOR 3 CYCLES."], ["Ondansetron", "T. ONDAN MD 1-0-1 ⨯ 5 DAYS."], ["ORS", "ORS POWDER. (DISSOLVE IN 1 LITRE WATER)"], ["Pantop", "T. PANTOP 40 MG 1-0-1⨯ 5 DAYS."], ["PCM", "T. PCM  ⨯ DAYS."], ["Susten", "T. SUSTEN 200 MG 1-0-1⨯ DAYS."], ["Thyronorm", "T. THYRONORM MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["Thyrox", "T. THYROX MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["TT (Tetanus)", "INJ. TT FIRST DOSE IM STAT TODAY."], ["Vagi CL", "T. VAGI CL 1 HS PV ⨯ 7 DAYS."], ["Zifi", "T. ZIFI 200 MG 1-0-1⨯ 5 DAYS."]
+      ];
+      const frequentlyUsedFirst = [
+        'Iron-Folic Acid', 'Calcium', 'Betnasol', 'Doxyphar Plus',
+        'Folic Acid', 'Susten', 'Maintane', 'ORS',
+        'Cyclopam', 'Pantop', 'Vagi CL', 'Grilinctus',
+        'Lobet', 'Nifedipine', 'MTP', 'Misoprost'
+      ];
+      const priorityNames = new Set(frequentlyUsedFirst);
+      const priorityEntries = frequentlyUsedFirst
+        .map(name => allObstetricEntries.find(entry => entry[0] === name))
+        .filter(Boolean);
+      const remainingEntries = allObstetricEntries
+        .filter(entry => !priorityNames.has(entry[0]))
+        .sort((a, b) => a[0].localeCompare(b[0], undefined, {sensitivity:'base'}));
+      const obstetricEntries = [...priorityEntries, ...remainingEntries];
+      const selectedOrder = { obstetric: [], gynecology: [] };
+      const definitions = {
+        obstetric: { grid:'obstetric-drug-grid', count:'obstetric-drug-count', status:'obstetric-drug-status', button:'copy-obstetric-drugs', entries:obstetricEntries },
+        gynecology: { grid:'gynecology-drug-grid', count:'gynecology-drug-count', status:'gynecology-drug-status', button:'copy-gynecology-drugs', entries:[] }
+      };
+      const clinicalGroups = [
+        { tone:'pink-deeper', names:[
+          'Iron-Folic Acid', 'Calcium', 'Betnasol', 'Doxyphar Plus',
+          'Folic Acid', 'Susten', 'Maintane', 'ORS',
+          'Cyclopam', 'Pantop', 'Vagi CL', 'Grilinctus',
+          'Lobet', 'Nifedipine', 'MTP', 'Misoprost'
+        ] }
+      ];
+      function createDrugOption(type, entry, index, tone='') {
+        const [name] = entry;
+        const label = document.createElement('label');
+        label.className = 'drug-option' + (tone ? ' ' + tone : '');
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.value = String(index);
+        checkbox.checked = selectedOrder[type].includes(index);
+        checkbox.addEventListener('change', () => {
+          if (checkbox.checked) {
+            if (!selectedOrder[type].includes(index)) selectedOrder[type].push(index);
+          } else {
+            selectedOrder[type] = selectedOrder[type].filter(item => item !== index);
+          }
+          updateCount(type);
+        });
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = name;
+        label.append(checkbox, nameSpan);
+        return label;
+      }
+      function render(type) {
+        const cfg = definitions[type], grid = document.getElementById(cfg.grid);
+        if (!grid) return;
+        grid.innerHTML = '';
+        if (type === 'obstetric') {
+          const groupedNames = new Set();
+          clinicalGroups.forEach(group => {
+            group.names.forEach(name => {
+              const index = cfg.entries.findIndex(entry => entry[0] === name);
+              if (index < 0) return;
+              groupedNames.add(name);
+              grid.appendChild(createDrugOption(type, cfg.entries[index], index, group.tone));
+            });
+          });
+          const remaining = cfg.entries
+            .map((entry, index) => ({entry, index}))
+            .filter(item => !groupedNames.has(item.entry[0]))
+            .sort((a, b) => a.entry[0].localeCompare(b.entry[0], undefined, {sensitivity:'base'}));
+          remaining.forEach(({entry, index}) => grid.appendChild(createDrugOption(type, entry, index)));
+        } else {
+          cfg.entries.forEach((entry, index) => grid.appendChild(createDrugOption(type, entry, index)));
+        }
+        updateCount(type);
+      }
+      function updateCount(type) {
+        const count = document.getElementById(definitions[type].count);
+        if (count) count.textContent = selectedOrder[type].length + ' selected';
+      }
+      function legacyCopy(text) {
+        const area = document.createElement('textarea'); area.value = text; area.readOnly = true;
+        area.style.position = 'fixed'; area.style.opacity = '0'; area.style.fontSize = '16px';
+        document.body.appendChild(area); area.focus({preventScroll:true}); area.select(); area.setSelectionRange(0, area.value.length);
+        let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+        area.remove(); return ok;
+      }
+      let copiedPopupTimeout;
+      function showTreatmentCopiedPopup(event) {
+        const copiedPopup = document.getElementById('history-proforma-copied-popup');
+        if (!copiedPopup) return;
+        const x = event && Number.isFinite(event.clientX) ? event.clientX : window.innerWidth / 2;
+        const y = event && Number.isFinite(event.clientY) ? event.clientY : window.innerHeight / 2;
+        copiedPopup.style.left = Math.max(8, Math.min(x + 12, window.innerWidth - 125)) + 'px';
+        copiedPopup.style.top = Math.max(8, Math.min(y + 12, window.innerHeight - 48)) + 'px';
+        copiedPopup.classList.add('show');
+        clearTimeout(copiedPopupTimeout);
+        copiedPopupTimeout = setTimeout(() => copiedPopup.classList.remove('show'), 1100);
+      }
+      function clearSelection(type) {
+        selectedOrder[type] = [];
+        const grid = document.getElementById(definitions[type].grid);
+        if (grid) grid.querySelectorAll('input[type="checkbox"]').forEach(box => { box.checked = false; });
+        const status = document.getElementById(definitions[type].status);
+        if (status) status.textContent = '';
+        updateCount(type);
+      }
+      function clearAllDrugSelections() {
+        Object.keys(definitions).forEach(clearSelection);
+      }
+      async function copySelected(type, event) {
+        const cfg = definitions[type], status = document.getElementById(cfg.status);
+        if (!selectedOrder[type].length) return;
+        const output = selectedOrder[type].map(index => cfg.entries[index][1]).join('\n');
+        let copied = legacyCopy(output);
+        if (!copied && navigator.clipboard && window.isSecureContext) {
+          try { await navigator.clipboard.writeText(output); copied = true; } catch (_) {}
+        }
+        if (copied) {
+          clearSelection(type);
+          showTreatmentCopiedPopup(event);
+        } else if (status) {
+          status.textContent = 'Copy was blocked by the browser. Please try again.';
+        }
+      }
+      Object.keys(definitions).forEach(type => {
+        render(type);
+        const button = document.getElementById(definitions[type].button);
+        if (button) button.addEventListener('click', event => copySelected(type, event));
+      });
+      // Leaving either drug tab clears its selections. Returning to the tab
+      // therefore always starts with an empty selection.
+      window.addEventListener('hashchange', () => {
+        const hash = window.location.hash;
+        if (hash !== '#obstetric-drugs' && hash !== '#gynecology-drugs') {
+          clearAllDrugSelections();
+        } else if (hash === '#obstetric-drugs') {
+          clearSelection('gynecology');
+        } else if (hash === '#gynecology-drugs') {
+          clearSelection('obstetric');
+        }
+      });
+    })();
+    </script>
+
     <div id="obstetric-history-proforma-view" style="display:none;min-height:100vh;padding:24px 16px 40px;box-sizing:border-box;">
       <div class="top-nav" style="max-width:760px;margin:0 auto 14px;"><a href="#history-taking" class="back-btn">&larr; Back to History Taking Proforma</a></div>
       <section class="uga-shell" style="max-width:760px;">
@@ -5227,6 +5454,9 @@ Transfusion Reaction</strong><br>
             document.getElementById('history-taking-view').style.display = 'none';
             document.getElementById('obstetric-history-proforma-view').style.display = 'none';
             document.getElementById('gynecology-history-proforma-view').style.display = 'none';
+            document.getElementById('treatment-list-view').style.display = 'none';
+            document.getElementById('obstetric-drugs-view').style.display = 'none';
+            document.getElementById('gynecology-drugs-view').style.display = 'none';
             document.body.classList.remove('investigation-printing');
             
             // Show the requested view
@@ -5246,6 +5476,12 @@ Transfusion Reaction</strong><br>
                 document.getElementById('ultrasound-ga-view').style.display = 'block';
             } else if (hash === '#history-taking') {
                 document.getElementById('history-taking-view').style.display = 'block';
+            } else if (hash === '#treatment-list') {
+                document.getElementById('treatment-list-view').style.display = 'block';
+            } else if (hash === '#obstetric-drugs') {
+                document.getElementById('obstetric-drugs-view').style.display = 'block';
+            } else if (hash === '#gynecology-drugs') {
+                document.getElementById('gynecology-drugs-view').style.display = 'block';
             } else if (hash === '#obstetric-history-proforma') {
                 document.getElementById('obstetric-history-proforma-view').style.display = 'block';
             } else if (hash === '#gynecology-history-proforma') {
@@ -6905,11 +7141,13 @@ Transfusion Reaction</strong><br>
     ['#notes-menu', 'Notes'],
     ['#investigation-chart', 'Investigation Chart'],
     ['#ultrasound-ga', 'Ultrasound GA'],
-    ['#history-taking', 'History Proforma']
+    ['#history-taking', 'History Proforma'],
+    ['#treatment-list', 'Treatment List']
   ];
 
   function rootSection(hash) {
     if (hash === '#obstetric-history-proforma' || hash === '#gynecology-history-proforma') return '#history-taking';
+    if (hash === '#obstetric-drugs' || hash === '#gynecology-drugs') return '#treatment-list';
     return tabItems.some(([href]) => href === hash) ? hash : null;
   }
 
@@ -7269,6 +7507,30 @@ Transfusion Reaction</strong><br>
   body:not(.dark-mode) #obstetric-history-proforma-view .uga-shell h2,
   body:not(.dark-mode) #gynecology-history-proforma-view .uga-shell h2 {
     color: #552d42 !important;
+  }
+}
+</style>
+
+<style id="treatment-list-dark-mode-final-colors">
+@media screen {
+  body.dark-mode #main-view .link-group > .consent-link[href="#treatment-list"] {
+    background:#202f33 !important;
+    color:#48c69a !important;
+    border-color:#258a4b !important;
+    box-shadow:0 4px 12px rgba(0,0,0,.22) !important;
+  }
+  body.dark-mode #main-view .link-group > .consent-link[href="#treatment-list"]::after {
+    color:#48c69a !important;
+  }
+  body.dark-mode #main-view .link-group > .consent-link[href="#treatment-list"]:hover,
+  body.dark-mode #main-view .link-group > .consent-link[href="#treatment-list"]:focus-visible {
+    background:#218838 !important;
+    color:#fff !important;
+    border-color:#17692a !important;
+  }
+  body.dark-mode #main-view .link-group > .consent-link[href="#treatment-list"]:hover::after,
+  body.dark-mode #main-view .link-group > .consent-link[href="#treatment-list"]:focus-visible::after {
+    color:#fff !important;
   }
 }
 </style>
