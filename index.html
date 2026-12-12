@@ -7534,3 +7534,14 @@ Transfusion Reaction</strong><br>
   }
 }
 </style>
+
+<style id="treatment-list-main-menu-icon">
+@media screen {
+  #main-view .link-group > .consent-link:nth-child(8)::before {
+    content: "💊";
+    /* Remove the emoji's original blue/teal tones and recolour it to the
+       same dark pink used by the main-menu hyperlink text. */
+    filter: grayscale(1) sepia(1) saturate(7) hue-rotate(285deg) brightness(.78);
+  }
+}
+</style>
