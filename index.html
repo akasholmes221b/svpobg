@@ -3044,10 +3044,26 @@ function toggleAvailableChecklist(viewId, button) {
         .drug-copy-btn { width:100%; }
       }
     </style>
+    <style id="treatment-drug-list-pink-controls">
+      @media screen {
+        body:not(.dark-mode) .drug-toolbar > span {
+          color: #a92760 !important;
+        }
+        body:not(.dark-mode) .drug-copy-btn,
+        body:not(.dark-mode) .drug-copy-btn:hover,
+        body:not(.dark-mode) .drug-copy-btn:focus,
+        body:not(.dark-mode) .drug-copy-btn:focus-visible,
+        body:not(.dark-mode) .drug-copy-btn:active {
+          background: #a92760 !important;
+          border-color: #8f1f50 !important;
+          color: #ffffff !important;
+        }
+      }
+    </style>
     <script id="treatment-drug-list-logic">
     (() => {
       const allObstetricEntries = [
-        ["Albendazole", "T. ALBENDAZOLE 400 MG PO STAT."], ["Azithromycin", "T. AZITHROMYCIN 500 MG 1-0-0 ⨯ DAYS."], ["Betnasol", "INJ. BETNASOL 12 MG (3 AMP) + VIT K IM TODAY, FOLLOWED BY INJECTION BETNASOL 12 MG (3 AMP) IM TOMORROW."], ["Cabergoline", "T. CABERGOLINE 0.5 MG 2 TABLET STAT PO."], ["Calcium", "T. CALCIUM 0-1-0 ⨯ DAYS."], ["Citralka", "SYRUP CITRALKA 2 TSP IN WATER TDS."], ["Cyclopam", "T. CYCLOPAM 1-0-1 ⨯ 5 DAYS."], ["Dexona", "INJ. DEXONA 6 MG IM 12 HOURLY TODAY, FOLLOWED BY 6 MG IM 12 HOURLY TOMORROW."], ["DMPA", "INJ. DMPA 150 MG IM STAT."], ["Doxyphar Plus", "T. DOXYPHAR PLUS 1-1-2 ⨯ DAYS."], ["Ecosprin", "T. ECOSPRIN 150 MG 0-0-1 ⨯ DAYS."], ["Folic Acid", "T. FOLIC ACID 1-0-0 ⨯ DAYS."], ["Fosfomycin", "FOSFOMYCIN SACHET 3 GM IN A GLASS OF WATER."], ["Grilinctus", "SYRUP GRILINCTUS 2 TSP TDS."], ["Insulin", "INJ. INSULIN S.C. IU."], ["Iron-Folic Acid", "T. IRON-FOLIC ACID 1-0-1 ⨯ DAYS."], ["Lactulose", "SYRUP LACTULOSE 15 ML IN WATER ONCE A DAY."], ["Levera", "T. LEVERA 500 MG 1-0-1 ⨯ DAYS."], ["Levocetrizine", "T. LEVOCET 5 MG 1-0-1 ⨯ DAYS."], ["Levofloxacin", "T. LEVOFLOX 500 MG 1-0-1 ⨯ DAYS."], ["Levothyroxine", "T. LEVOTHYROXINE 1-0-0 MCG BEFORE BREAKFAST ⨯ DAYS."], ["Lobet", "T. LOBET 100 MG 1-0-1 ⨯ DAYS."], ["Maintane", "INJ. MAINTANE 500 MG IM STAT."], ["Metformin", "T. METFORMIN 500 MG 1-0-1 ⨯ DAYS."], ["Methotrexate", "INJ. METHOTREXATE 50 MG/KG IM STAT. REPEAT BETA-HCG ON D4 OF FIRST DOSE."], ["Misoprost", "T. MISOPROSTOL 200 MCG BD ⨯ 3 DAYS."], ["MTP", "T. MIFE (200 MG) PO STAT TODAY (D1). FOLLOWED BY T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) AFTER 48 HOURS (D3), THEN T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) ON D4."], ["Nifedipine", "T. NIFEDIPINE MG 1-0-1 ⨯ DAYS."], ["Nitrofurantoin", "T. NITROFURANTOIN 100 MG 1-0-1 ⨯ 5 DAYS."], ["OCPs", "OC PILLS FOR 3 CYCLES."], ["Ondansetron", "T. ONDAN MD 1-0-1 ⨯ 5 DAYS."], ["ORS", "ORS POWDER. (DISSOLVE IN 1 LITRE WATER)"], ["Pantop", "T. PANTOP 40 MG 1-0-1⨯ 5 DAYS."], ["PCM", "T. PCM  ⨯ DAYS."], ["Susten", "T. SUSTEN 200 MG 1-0-1⨯ DAYS."], ["Thyronorm", "T. THYRONORM MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["Thyrox", "T. THYROX MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["TT (Tetanus)", "INJ. TT FIRST DOSE IM STAT TODAY."], ["Vagi CL", "T. VAGI CL 1 HS PV ⨯ 7 DAYS."], ["Zifi", "T. ZIFI 200 MG 1-0-1⨯ 5 DAYS."]
+        ["Albendazole", "T. ALBENDAZOLE 400 MG PO STAT."], ["Azithromycin", "T. AZITHROMYCIN 500 MG 1-0-0 ⨯ DAYS."], ["Betnasol", "INJ. BETNASOL 12 MG (3 AMP) + VIT K IM TODAY, FOLLOWED BY INJECTION BETNASOL 12 MG (3 AMP) IM TOMORROW."], ["Cabergoline", "T. CABERGOLINE 0.5 MG 2 TABLET STAT PO."], ["Calcium", "T. CALCIUM 0-1-0 ⨯ DAYS."], ["Citralka", "SYRUP CITRALKA 2 TSP IN WATER TDS."], ["Cyclopam", "T. CYCLOPAM 1-0-1 ⨯ 5 DAYS."], ["Dexona", "INJ. DEXONA 6 MG IM 12 HOURLY TODAY, FOLLOWED BY 6 MG IM 12 HOURLY TOMORROW."], ["DMPA", "INJ. DMPA 150 MG IM STAT."], ["Doxyphar Plus", "T. DOXYPHAR PLUS 1-1-2 ⨯ DAYS."], ["Ecosprin", "T. ECOSPRIN 150 MG 0-0-1 ⨯ DAYS."], ["Folic Acid", "T. FOLIC ACID 1-0-0 ⨯ DAYS."], ["Fosfomycin", "FOSFOMYCIN SACHET 3 GM IN A GLASS OF WATER."], ["Grilinctus", "SYRUP GRILINCTUS 2 TSP TDS."], ["Insulin", "INJ. INSULIN S.C. IU."], ["Iron-Folic Acid", "T. IRON-FOLIC ACID 1-0-1 ⨯ DAYS."], ["Lactulose", "SYRUP LACTULOSE 15 ML IN WATER ONCE A DAY."], ["Levera", "T. LEVERA 500 MG 1-0-1 ⨯ DAYS."], ["Levocetrizine", "T. LEVOCET 5 MG 1-0-1 ⨯ DAYS."], ["Levofloxacin", "T. LEVOFLOX 500 MG 1-0-1 ⨯ DAYS."], ["Levothyroxine", "T. LEVOTHYROXINE 1-0-0 MCG BEFORE BREAKFAST ⨯ DAYS."], ["Lobet", "T. LOBET 100 MG 1-0-1 ⨯ DAYS."], ["Maintane", "INJ. MAINTANE 500 MG IM STAT."], ["Metformin", "T. METFORMIN 500 MG 1-0-1 ⨯ DAYS."], ["Methotrexate", "INJ. METHOTREXATE 50 MG/KG IM STAT. REPEAT BETA-HCG AFTER 4 DAYS."], ["Misoprost", "T. MISOPROSTOL 200 MCG BD ⨯ 3 DAYS."], ["MTP", "T. MIFEPRISTONE (200 MG) PO STAT TODAY (D1). FOLLOWED BY T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) AFTER 48 HOURS (D3), THEN T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) ON D4."], ["Nifedipine", "T. NIFEDIPINE MG 1-0-1 ⨯ DAYS."], ["Nitrofurantoin", "T. NITROFURANTOIN 100 MG 1-0-1 ⨯ 5 DAYS."], ["OCPs", "OC PILLS FOR 3 CYCLES."], ["Ondansetron", "T. ONDAN MD 1-0-1 ⨯ 5 DAYS."], ["ORS", "ORS POWDER. (DISSOLVE IN 1 LITRE WATER)"], ["Pantop", "T. PANTOP 40 MG 1-0-1⨯ 5 DAYS."], ["PCM", "T. PCM  ⨯ DAYS."], ["Susten", "T. SUSTEN 200 MG 1-0-1⨯ DAYS."], ["Thyronorm", "T. THYRONORM MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["Thyrox", "T. THYROX MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["TT (Tetanus)", "INJ. TT FIRST DOSE IM STAT TODAY."], ["Vagi CL", "T. VAGI CL 1 HS PV ⨯ 7 DAYS."], ["Zifi", "T. ZIFI 200 MG 1-0-1⨯ 5 DAYS."]
       ];
       const frequentlyUsedFirst = [
         'Iron-Folic Acid', 'Calcium', 'Betnasol', 'Doxyphar Plus',
