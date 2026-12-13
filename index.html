@@ -2993,27 +2993,29 @@ function toggleAvailableChecklist(viewId, button) {
         <h2>Gynecology Drugs</h2>
         <div class="drug-toolbar"><span id="gynecology-drug-count" aria-live="polite">0 selected</span><button type="button" class="action-btn drug-copy-btn" id="copy-gynecology-drugs">Copy Selected</button></div>
         <div id="gynecology-drug-grid" class="drug-grid" aria-label="Gynecology drugs"></div>
-        <p id="gynecology-drug-status" class="drug-status" role="status" aria-live="polite">Gynecology drug entries can be added here.</p>
+        <p id="gynecology-drug-status" class="drug-status" role="status" aria-live="polite"></p>
       </section>
     </div>
 
     <style id="treatment-drug-list-styles">
       @media screen {
-        .drug-shell { max-width:1100px; margin:0 auto; padding:clamp(20px,4vw,38px); box-sizing:border-box; }
+        /* Let the drug panels use the available viewport width. */
+        .drug-list-view { padding:clamp(8px,1.2vw,18px) !important; }
+        .drug-list-view > .top-nav { max-width:none !important; width:100%; }
+        .drug-shell { width:100%; max-width:none !important; margin:0 auto; padding:clamp(12px,1.6vw,24px); box-sizing:border-box; }
         .drug-shell h2 { font-family:'Manrope','DM Sans',sans-serif; font-size:clamp(20px,2.5vw,27px); font-weight:800; text-transform:uppercase; color:#552d42; margin:0 0 8px; }
         .drug-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin:0 0 18px; }
         .drug-toolbar > span { font-weight:700; color:#176b69; }
         .drug-copy-btn { width:auto; min-width:150px; margin:0; }
         .drug-grid { display:flex; flex-direction:column; gap:12px; }
-        .drug-group-row { display:grid; grid-template-columns:minmax(155px, .8fr) minmax(0, 3.2fr); align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #e7e2e5; }
+        .drug-group-row { display:grid; grid-template-columns:minmax(155px, .8fr) minmax(0, 3.2fr); align-items:center; gap:10px; padding:5px 0; border:0; }
         .drug-group-heading { margin:0; color:#552d42; font-family:'Manrope','DM Sans',sans-serif; font-size:14px; line-height:1.35; font-weight:800; }
-        .drug-group-options { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; gap:10px 12px; }
-        .drug-remaining-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; gap:10px 12px; padding-top:4px; }
-        .drug-option { display:flex; align-items:flex-start; gap:8px; min-width:0; padding:8px 9px; border:1px solid #e1ebe6; border-radius:9px; background:#fff; color:#29494a; font-size:14px; line-height:1.35; cursor:pointer; }
+        .drug-group-options { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; gap:6px 10px; }
+        .drug-remaining-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; gap:6px 10px; padding-top:3px; }
+        .drug-option { display:flex; align-items:flex-start; gap:8px; min-width:0; padding:8px 9px; border:1px solid #efd5e0; border-radius:9px; background:#fff5f8; color:#553747; font-size:14px; line-height:1.35; cursor:pointer; box-sizing:border-box; }
         .drug-option input { flex:0 0 auto; margin:2px 0 0; width:16px; height:16px; accent-color:#176b69; }
-        .drug-option.pink-light { background:#fff0f5; border-color:#e8b6c9; }
-        .drug-option.pink-deeper { background:#f8dce8; border-color:#dfa0ba; }
         .drug-option:has(input:checked) { background:#e8f5ed; border-color:#80b59d; }
+        .drug-option:has(input:checked) span { font-weight:700; }
         .drug-status { min-height:1.5em; margin:14px 0 0; color:#647a7c; font-size:13px; }
         body.dark-mode #treatment-list-view .treatment-shell,
         body.dark-mode #obstetric-drugs-view .drug-shell,
@@ -3025,13 +3027,12 @@ function toggleAvailableChecklist(viewId, button) {
         body.dark-mode .drug-shell h2 { color:#f1f3f5 !important; }
         body.dark-mode .drug-status { color:#b6c8c3 !important; }
         body.dark-mode .drug-toolbar > span { color:#9bd8bd !important; }
-        body.dark-mode .drug-group-row { border-bottom-color:#344c4b; }
+        body.dark-mode .drug-group-row { border:0 !important; }
         body.dark-mode .drug-group-heading { color:#f1f3f5 !important; }
-        body.dark-mode .drug-option { background:#202f33 !important; border-color:#344c4b !important; color:#e6f1ed !important; }
-        body.dark-mode .drug-option:has(input:checked) { background:#20382a !important; border-color:#3d8b5b !important; }
+        body.dark-mode .drug-option { background:#252c35 !important; border:1px solid #414b57 !important; border-radius:9px !important; color:#e6ebf0 !important; }
+        body.dark-mode .drug-option:has(input:checked) { background:#29413f !important; border-color:#659d8e !important; }
+        body.dark-mode .drug-option:has(input:checked) span { font-weight:700; }
         body.dark-mode .drug-option input { accent-color:#65c18b; }
-        body.dark-mode .drug-option.pink-light,
-        body.dark-mode .drug-option.pink-deeper { background:#202a31 !important; border-color:#46505b !important; }
         body.dark-mode #treatment-list-view .consent-link {
           background:#202f33 !important; border-color:#3a5352 !important; color:#e6f1ed !important;
         }
@@ -3044,8 +3045,14 @@ function toggleAvailableChecklist(viewId, button) {
         }
         body.dark-mode .drug-copy-btn { background:#198754 !important; color:#fff !important; }
       }
+      @media screen and (max-width:1100px) {
+        .drug-group-options, .drug-remaining-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+      }
+      @media screen and (max-width:900px) {
+        .drug-group-options, .drug-remaining-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      }
       @media screen and (max-width:760px) {
-        .drug-group-row { grid-template-columns:1fr; gap:8px; }
+        .drug-group-row { grid-template-columns:1fr; gap:6px; }
         .drug-group-options, .drug-remaining-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       }
       @media screen and (max-width:520px) {
@@ -3099,25 +3106,84 @@ function toggleAvailableChecklist(viewId, button) {
     <script id="treatment-drug-list-logic">
     (() => {
       const allObstetricEntries = [
-        ["Albendazole", "T. ALBENDAZOLE 400 MG PO STAT."], ["Azithromycin", "T. AZITHROMYCIN 500 MG 1-0-0 ⨯ DAYS."], ["Betnasol", "INJ. BETNASOL 12 MG (3 AMP) + VIT K IM TODAY, FOLLOWED BY INJECTION BETNASOL 12 MG (3 AMP) IM TOMORROW."], ["Cabergoline", "T. CABERGOLINE 0.5 MG 2 TABLET STAT PO."], ["Calcium", "T. CALCIUM 0-1-0 ⨯ DAYS."], ["Citralka", "SYRUP CITRALKA 2 TSP IN WATER TDS."], ["Cyclopam", "T. CYCLOPAM 1-0-1 ⨯ 5 DAYS."], ["Dexona", "INJ. DEXONA 6 MG IM 12 HOURLY TODAY, FOLLOWED BY 6 MG IM 12 HOURLY TOMORROW."], ["DMPA", "INJ. DMPA 150 MG IM STAT."], ["Doxyphar Plus", "T. DOXYPHAR PLUS 1-1-2 ⨯ DAYS."], ["Ecosprin", "T. ECOSPRIN 150 MG 0-0-1 ⨯ DAYS."], ["Folic Acid", "T. FOLIC ACID 1-0-0 ⨯ DAYS."], ["Fosfomycin", "FOSFOMYCIN SACHET 3 GM IN A GLASS OF WATER."], ["Grilinctus", "SYRUP GRILINCTUS 2 TSP TDS."], ["Insulin", "INJ. INSULIN S.C. IU."], ["Iron-Folic Acid", "T. IRON-FOLIC ACID 1-0-1 ⨯ DAYS."], ["Lactulose", "SYRUP LACTULOSE 15 ML IN WATER ONCE A DAY."], ["Levera", "T. LEVERA 500 MG 1-0-1 ⨯ DAYS."], ["Levocetrizine", "T. LEVOCET 5 MG 1-0-1 ⨯ DAYS."], ["Levofloxacin", "T. LEVOFLOX 500 MG 1-0-1 ⨯ DAYS."], ["Levothyroxine", "T. LEVOTHYROXINE 1-0-0 MCG BEFORE BREAKFAST ⨯ DAYS."], ["Lobet", "T. LOBET 100 MG 1-0-1 ⨯ DAYS."], ["Maintane", "INJ. MAINTANE 500 MG IM STAT."], ["Metformin", "T. METFORMIN 500 MG 1-0-1 ⨯ DAYS."], ["Methotrexate", "INJ. METHOTREXATE 50 MG/KG IM STAT. REPEAT BETA-HCG AFTER 4 DAYS."], ["Misoprost", "T. MISOPROSTOL 200 MCG BD ⨯ 3 DAYS."], ["MTP", "T. MIFEPRISTONE (200 MG) PO STAT TODAY (D1). FOLLOWED BY T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) AFTER 48 HOURS (D3), THEN T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) ON D4."], ["Nifedipine", "T. NIFEDIPINE MG 1-0-1 ⨯ DAYS."], ["Nitrofurantoin", "T. NITROFURANTOIN 100 MG 1-0-1 ⨯ 5 DAYS."], ["OCPs", "OC PILLS FOR 3 CYCLES."], ["Ondan MD", "T. ONDAN MD 1-0-1 ⨯ 5 DAYS."], ["ORS", "ORS POWDER. (DISSOLVE IN 1 LITRE WATER)"], ["Pantop", "T. PANTOP 40 MG 1-0-1⨯ 5 DAYS."], ["PCM", "T. PCM  ⨯ DAYS."], ["Susten", "T. SUSTEN 200 MG 1-0-1⨯ DAYS."], ["Thyronorm", "T. THYRONORM MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["Thyrox", "T. THYROX MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["TT (Tetanus)", "INJ. TT FIRST DOSE IM STAT TODAY."], ["Vagi CL", "T. VAGI CL 1 HS PV ⨯ 7 DAYS."], ["Zifi", "T. ZIFI 200 MG 1-0-1⨯ 5 DAYS."]
+        ["Albendazole", "T. ALBENDAZOLE 400 MG PO STAT."], ["Azithromycin", "T. AZITHROMYCIN 500 MG 1-0-0 ⨯ DAYS."], ["Betnasol", "INJ. BETNASOL 12 MG (3 AMP) + VIT K IM TODAY, FOLLOWED BY INJECTION BETNASOL 12 MG (3 AMP) IM TOMORROW."], ["Cabergoline", "T. CABERGOLINE 0.5 MG 2 TABLET STAT PO."], ["Calcium", "T. CALCIUM 0-1-0 ⨯ DAYS."], ["Citralka", "SYRUP CITRALKA 2 TSP IN WATER TDS."], ["Cyclopam", "T. CYCLOPAM 1-0-1 ⨯ 5 DAYS."], ["Dexona", "INJ. DEXONA 6 MG IM 12 HOURLY TODAY, FOLLOWED BY 6 MG IM 12 HOURLY TOMORROW."], ["DMPA", "INJ. DMPA 150 MG IM STAT."], ["Doxyphar Plus", "T. DOXYPHAR PLUS 1-1-2 ⨯ DAYS."], ["Ecosprin", "T. ECOSPRIN 150 MG 0-0-1 ⨯ DAYS."], ["Folic Acid", "T. FOLIC ACID 1-0-0 ⨯ DAYS."], ["Fosfomycin", "FOSFOMYCIN SACHET 3 GM IN A GLASS OF WATER."], ["Grilinctus", "SYRUP GRILINCTUS 2 TSP TDS."], ["Insulin", "INJ. INSULIN S.C. IU."], ["Iron-Folic Acid", "T. IRON-FOLIC ACID 1-0-1 ⨯ DAYS."], ["Lactulose", "SYRUP LACTULOSE 15 ML IN WATER ONCE A DAY."], ["Levera", "T. LEVERA 500 MG 1-0-1 ⨯ DAYS."], ["Levocetrizine", "T. LEVOCET 5 MG 1-0-1 ⨯ DAYS."], ["Levofloxacin", "T. LEVOFLOX 500 MG 1-0-1 ⨯ DAYS."], ["Levothyroxine", "T. LEVOTHYROXINE 1-0-0 MCG BEFORE BREAKFAST ⨯ DAYS."], ["Lobet", "T. LOBET 100 MG 1-0-1 ⨯ DAYS."], ["Maintane", "INJ. MAINTANE 500 MG IM STAT."], ["Metformin", "T. METFORMIN 500 MG 1-0-1 ⨯ DAYS."], ["Methotrexate", "INJ. METHOTREXATE 50 MG/KG IM STAT. REPEAT BETA-HCG AFTER 4 DAYS."], ["Misoprost", "T. MISOPROSTOL 200 MCG BD ⨯ 3 DAYS."], ["MTP", "T. MIFEPRISTONE (200 MG) PO STAT TODAY (D1). FOLLOWED BY T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) AFTER 48 HOURS (D3), THEN T. MISOPROSTOL 400 MCG (2⨯ 200 MCG) ON D4."], ["Nifedipine", "T. NIFEDIPINE MG 1-0-1 ⨯ DAYS."], ["Nitrofurantoin", "T. NITROFURANTOIN 100 MG 1-0-1 ⨯ 5 DAYS."], ["OCPs", "OC PILLS FOR 3 CYCLES."], ["Ondan MD", "T. ONDAN MD 1-0-1 ⨯ 5 DAYS."], ["ORS", "ORS POWDER. (DISSOLVE IN 1 LITRE WATER)"], ["Pantop", "T. PANTOP 40 MG 1-0-1⨯ 5 DAYS."], ["PCM", "T. PCM  ⨯ DAYS."], ["Susten", "T. SUSTEN 200 MG 1-0-1⨯ DAYS."], ["Thyronorm", "T. THYRONORM MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["Thyrox", "T. THYROX MCG 1-0-0 BEFORE BREAKFAST ⨯ DAYS."], ["TT (Tetanus)", "INJ. TT FIRST DOSE IM STAT TODAY."], ["Tranexa", "T. Tranexa 500 mg 1-1-1 ⨯ 5 Days."], ["Vagi CL", "T. VAGI CL 1 HS PV ⨯ 7 DAYS."], ["Zifi", "T. ZIFI 200 MG 1-0-1⨯ 5 DAYS."]
       ];
       // Keep one canonical entry per drug; grouped sections may display a drug
       // more than once while selection and clipboard output remain de-duplicated.
       const obstetricEntries = allObstetricEntries;
+      const gynecologyEntries = [
+        ["Augmentin", "T. AUGMENTIN (500/125) 1-1-1 ⨯ DAYS."],
+        ["Azithromycin", "T. AZITHROMYCIN 1 G 1-0-0⨯ DAYS."],
+        ["Bromocriptine", "T. BROMOCRIPTINE 1.25 MG OD WITH FOOD FOR 1 MONTH."],
+        ["Buscopan", "T. BUSCOPAN  10 MG 1-1-1 ⨯ DAYS."],
+        ["Cabergoline", "T. CABERGOLINE 0.25 MG TWICE A WEEK - FOR 4 WEEKS. REPEAT SERUM PROLACTIN AFTER 4 WEEKS."],
+        ["Calcium", "T. CALCIUM 0-1-0 ⨯ DAYS."],
+        ["Citralka", "SYRUP CITRALKA 2 TSP THRICE DAILY."],
+        ["Clomiphene Citrate", "T. CLOMIPHENE CITRATE 50 MG 0-0-1 ⨯ 5 DAYS."],
+        ["Cyclopam", "T. CYCLOPAM 1-0-1 ⨯ 5 DAYS."],
+        ["DAN-P", "T. DAN-P 1-0-1 ⨯ 5 DAYS."],
+        ["Dicyclomine", "T. DICYCLOMINE 10 MG 1-1-1 ⨯ 5 DAYS."],
+        ["Dienogest", "T. DIENOGEST 2 MG 1-0-0 ⨯ DAYS."],
+        ["DMPA", "INJ. DMPA 150 MG IM STAT."],
+        ["Doxycycline", "T. DOXYCYCLINE 100 MG 1-0-1 ⨯ 7 DAYS."],
+        ["Drotin", "T. DROTIN 40 MG 1-0-1 ⨯ 5 DAYS."],
+        ["Flavoxate", "T. FLAVOXATE 200 MG 1-1-1 ⨯ 5 DAYS."],
+        ["Fluconazole", "T. FLUCONAZOLE  150 MG PO STAT."],
+        ["Folic Acid", "T. FOLIC ACID 1-0-0 ⨯ 30 DAYS."],
+        ["Fosfomycin", "FOSFOMYCIN SACHET 3 G IN A GLASS OF WATER."],
+        ["hCG", "INJ. HCG 5000 IU IM STAT."],
+        ["Ibuprofen", "T. IBUPROFEN 400 MG 1-1-1 ⨯ 5 DAYS."],
+        ["Iron", "T. IRON 1-0-1 ⨯ DAYS."],
+        ["Letrozole", "T. LETROZOLE 2.5 MG 0-0-1 ⨯ 5 DAYS."],
+        ["Meftal Spas", "T. MEFTAL SPAS 1-1-1 ⨯ 5 DAYS."],
+        ["Mefenamic Acid", "T. MEFENAMIC ACID 250 MG 1-1-1 ⨯ 5 DAYS."],
+        ["Meprate", "T. MEPRATE 5 MG 1-0-1 ⨯ DAYS."],
+        ["Metronidazole", "T. METRONIDAZOLE 400 MG 1-0-1 ⨯ 7 DAYS."],
+        ["Mirabegron", "T.MIRABEGRON 25 MG OD ⨯ DAYS."],
+        ["Nitrofurantoin", "T.NITROFURANTOIN 100 MG 1-0-1 ⨯ 5 DAYS."],
+        ["OCPs", "OCPS FOR CYCLES."],
+        ["PCM", "T. PCM 500 MG 1-0-1 ⨯ DAYS."],
+        ["Pantop", "T. PANTOP 40 MG 1-0-1 ⨯ DAYS."],
+        ["Regestrone CR 10 mg (5-25)", "T. REGESTRONE CR 10 MG 0-0-1 ⨯ 21 DAYS."],
+        ["Regesterone CR 10 mg (15-25)", "T. REGESTRONE CR 10 MG 0-0-1 ⨯ 10 DAYS."],
+        ["Sevista", "T. SEVISTA 60 MG  TWICE A WEEK FOR 3 MONTHS."],
+        ["Tranexa", "T. TRANEXA 500 MG 1-1-1 ⨯ 5 DAYS."],
+        ["Vagi-CL", "T. VAGI-CL 1 HS ⨯ 7 DAYS."],
+        ["Zifi", "T. ZIFI 200 MG 1-0-1 ⨯ DAYS."],
+        ["Zifi CV", "T. ZIFI CV 1-0-1 FOR 5 DAYS."],
+        ["Metro", "T. METRONIDAZOLE 400 MG 1-0-1 ⨯ 7 DAYS."]
+      ];
       const selectedOrder = { obstetric: [], gynecology: [] };
       const definitions = {
         obstetric: { grid:'obstetric-drug-grid', count:'obstetric-drug-count', status:'obstetric-drug-status', button:'copy-obstetric-drugs', entries:obstetricEntries },
-        gynecology: { grid:'gynecology-drug-grid', count:'gynecology-drug-count', status:'gynecology-drug-status', button:'copy-gynecology-drugs', entries:[] }
+        gynecology: { grid:'gynecology-drug-grid', count:'gynecology-drug-count', status:'gynecology-drug-status', button:'copy-gynecology-drugs', entries:gynecologyEntries }
       };
-      const clinicalGroups = [
-        { heading:'1st Trimester', tone:'pink-deeper', names:['Doxyphar Plus', 'Folic Acid', 'Susten', 'Maintane'] },
-        { heading:'2nd/3rd Trimester', tone:'pink-deeper', names:['Iron-Folic Acid', 'Calcium'] },
-        { heading:'Steroid Cover', tone:'pink-deeper', names:['Betnasol', 'Dexona'] },
-        { heading:'WDPV', tone:'pink-deeper', names:['Vagi CL'] },
-        { heading:'Lower Abdominal Pain', tone:'pink-deeper', names:['Cyclopam', 'Pantop'] },
-        { heading:'Preeclampsia/ HDP', tone:'pink-deeper', names:['Lobet', 'Nifedipine'] },
-        { heading:'Vomiting- Diarrhoea', tone:'pink-deeper', names:['Ondan MD', 'Doxyphar Plus', 'ORS'] },
-        { heading:'MTP', tone:'pink-deeper', names:['Misoprost', 'MTP'] }
+      const obstetricClinicalGroups = [
+        { heading:'1st Trimester', names:['Doxyphar Plus', 'Folic Acid', 'Susten', 'Maintane'] },
+        { heading:'2nd/3rd Trimester', names:['Iron-Folic Acid', 'Calcium'] },
+        { heading:'Steroid Cover', names:['Betnasol', 'Dexona'] },
+        { heading:'WDPV', names:['Vagi CL'] },
+        { heading:'Lower Abdominal Pain', names:['Cyclopam', 'Pantop'] },
+        { heading:'Preeclampsia/ HDP', names:['Lobet', 'Nifedipine'] },
+        { heading:'Vomiting- Diarrhoea', names:['Ondan MD', 'Doxyphar Plus', 'ORS'] },
+        { heading:'MTP', names:['Misoprost', 'MTP', 'Tranexa'] }
+      ];
+      const gynecologyClinicalGroups = [
+        { heading:'Amenorrhea', names:['Meprate'] },
+        { heading:'Contraception', names:['OCPs', 'DMPA'] },
+        { heading:'Dysmenorrhoea', names:['Ibuprofen', 'PCM', 'Mefenamic Acid', 'Drotin', 'Dicyclomine', 'Meftal Spas'] },
+        { heading:'Endometriosis', names:['Dienogest'] },
+        { heading:'Hematinics', names:['Iron', 'Folic Acid', 'Calcium'] },
+        { heading:'Heavy Menstrual Bleeding', names:['OCPs', 'Regestrone CR 10 mg (5-25)', 'Regesterone CR 10 mg (15-25)', 'Sevista', 'Tranexa'] },
+        { heading:'Hyperprolactinemia', names:['Cabergoline', 'Bromocriptine'] },
+        { heading:'Lower Abdominal Pain', names:['Cyclopam', 'Pantop', 'DAN-P', 'Buscopan'] },
+        { heading:'Ovulation Induction', names:['Clomiphene Citrate', 'Letrozole', 'Folic Acid', 'hCG'] },
+        { heading:'PID', names:['Doxycycline', 'Metronidazole', 'Pantop'] },
+        { heading:'Urge Incontinence', names:['Mirabegron'] },
+        { heading:'Urinary Analgesic', names:['Flavoxate'] },
+        { heading:'UTI', names:['Citralka', 'Nitrofurantoin', 'Fosfomycin', 'Pantop'] },
+        { heading:'WDPV', names:['Vagi-CL', 'Fluconazole'] },
+        { heading:'Antibiotics (Misc)', names:['Azithromycin', 'Augmentin', 'Metro', 'Zifi', 'Zifi CV', 'Pantop'] }
       ];
       function createDrugOption(type, entry, index, tone='') {
         const [name] = entry;
@@ -3133,7 +3199,7 @@ function toggleAvailableChecklist(viewId, button) {
           } else {
             selectedOrder[type] = selectedOrder[type].filter(item => item !== index);
           }
-          if (type === 'obstetric') {
+          if (type === 'obstetric' || type === 'gynecology') {
             const grid = document.getElementById(definitions[type].grid);
             if (grid) grid.querySelectorAll('input[type="checkbox"]').forEach(other => {
               if (other !== checkbox && other.value === checkbox.value) other.checked = checkbox.checked;
@@ -3150,9 +3216,10 @@ function toggleAvailableChecklist(viewId, button) {
         const cfg = definitions[type], grid = document.getElementById(cfg.grid);
         if (!grid) return;
         grid.innerHTML = '';
-        if (type === 'obstetric') {
+        if (type === 'obstetric' || type === 'gynecology') {
+          const groups = type === 'obstetric' ? obstetricClinicalGroups : gynecologyClinicalGroups;
           const groupedNames = new Set();
-          clinicalGroups.forEach(group => {
+          groups.forEach(group => {
             const row = document.createElement('div');
             row.className = 'drug-group-row';
             const heading = document.createElement('h3');
@@ -3164,7 +3231,7 @@ function toggleAvailableChecklist(viewId, button) {
               const index = cfg.entries.findIndex(entry => entry[0] === name);
               if (index < 0) return;
               groupedNames.add(name);
-              options.appendChild(createDrugOption(type, cfg.entries[index], index, group.tone));
+              options.appendChild(createDrugOption(type, cfg.entries[index], index, group.tone || ''));
             });
             row.append(heading, options);
             grid.appendChild(row);
@@ -3179,8 +3246,6 @@ function toggleAvailableChecklist(viewId, button) {
             remaining.forEach(({entry, index}) => remainingSection.appendChild(createDrugOption(type, entry, index)));
             grid.appendChild(remainingSection);
           }
-        } else {
-          cfg.entries.forEach((entry, index) => grid.appendChild(createDrugOption(type, entry, index)));
         }
         updateCount(type);
       }
@@ -6071,9 +6136,33 @@ Transfusion Reaction</strong><br>
             // touch devices and leaves all other selections intact.
             function attachSelectedIndicationRemoval(fields, getSelections, removeSelection, refresh) {
                 fields.filter(Boolean).forEach(field => {
-                    field.style.cursor = 'pointer';
-                    field.title = 'Tap to remove a selected indication';
-                    field.addEventListener('click', () => {
+                    field.style.cursor = 'text';
+                    field.title = 'Click to remove a selected indication';
+                    let pointerStart = null;
+                    let pointerDragged = false;
+
+                    // Distinguish a deliberate click from dragging to select/copy text.
+                    field.addEventListener('pointerdown', event => {
+                        pointerStart = { x: event.clientX, y: event.clientY };
+                        pointerDragged = false;
+                    });
+                    field.addEventListener('pointerup', event => {
+                        if (!pointerStart) return;
+                        const dx = event.clientX - pointerStart.x;
+                        const dy = event.clientY - pointerStart.y;
+                        pointerDragged = Math.hypot(dx, dy) > 5;
+                        pointerStart = null;
+                    });
+                    field.addEventListener('pointercancel', () => {
+                        pointerStart = null;
+                        pointerDragged = true;
+                    });
+
+                    field.addEventListener('click', event => {
+                        if (pointerDragged || window.getSelection()?.toString()) {
+                            pointerDragged = false;
+                            return;
+                        }
                         const items = getSelections();
                         if (!items.length) {
                             alert('There are no selected indications to remove.');
