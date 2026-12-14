@@ -2981,7 +2981,7 @@ function toggleAvailableChecklist(viewId, button) {
       <div class="top-nav" style="max-width:1100px;margin:0 auto 14px;"><a href="#treatment-list" class="back-btn">&larr; Back to Treatment List</a></div>
       <section class="uga-shell drug-shell">
         <h2>Obstetric Drugs</h2>
-        <div class="drug-toolbar"><span id="obstetric-drug-count" aria-live="polite">0 selected</span><button type="button" class="action-btn drug-copy-btn" id="copy-obstetric-drugs">Copy Selected</button></div>
+        <div class="drug-toolbar"><span id="obstetric-drug-count" aria-live="polite">0 selected</span><div class="drug-view-toggle" role="group" aria-label="Obstetric drug display mode"><span>View:</span><button type="button" class="drug-view-btn is-active" data-drug-type="obstetric" data-drug-mode="grouped" aria-pressed="true">Grouped</button><button type="button" class="drug-view-btn" data-drug-type="obstetric" data-drug-mode="ungrouped" aria-pressed="false">Ungrouped</button></div><button type="button" class="action-btn drug-copy-btn" id="copy-obstetric-drugs">Copy Selected</button></div>
         <div id="obstetric-drug-grid" class="drug-grid" aria-label="Obstetric drugs"></div>
         <p id="obstetric-drug-status" class="drug-status" role="status" aria-live="polite"></p>
       </section>
@@ -2991,7 +2991,7 @@ function toggleAvailableChecklist(viewId, button) {
       <div class="top-nav" style="max-width:1100px;margin:0 auto 14px;"><a href="#treatment-list" class="back-btn">&larr; Back to Treatment List</a></div>
       <section class="uga-shell drug-shell">
         <h2>Gynecology Drugs</h2>
-        <div class="drug-toolbar"><span id="gynecology-drug-count" aria-live="polite">0 selected</span><button type="button" class="action-btn drug-copy-btn" id="copy-gynecology-drugs">Copy Selected</button></div>
+        <div class="drug-toolbar"><span id="gynecology-drug-count" aria-live="polite">0 selected</span><div class="drug-view-toggle" role="group" aria-label="Gynecology drug display mode"><span>View:</span><button type="button" class="drug-view-btn is-active" data-drug-type="gynecology" data-drug-mode="grouped" aria-pressed="true">Grouped</button><button type="button" class="drug-view-btn" data-drug-type="gynecology" data-drug-mode="ungrouped" aria-pressed="false">Ungrouped</button></div><button type="button" class="action-btn drug-copy-btn" id="copy-gynecology-drugs">Copy Selected</button></div>
         <div id="gynecology-drug-grid" class="drug-grid" aria-label="Gynecology drugs"></div>
         <p id="gynecology-drug-status" class="drug-status" role="status" aria-live="polite"></p>
       </section>
@@ -3061,6 +3061,34 @@ function toggleAvailableChecklist(viewId, button) {
         .drug-group-heading { font-size:14px; }
       }
     </style>
+    <style id="treatment-drug-view-toggle-styles">
+      @media screen {
+        .drug-view-toggle { display:inline-flex; align-items:center; gap:5px; padding:4px; border:1px solid #e5cbd6; border-radius:11px; background:#fff7fa; }
+        .drug-view-toggle > span { padding:0 7px; color:#775665; font-size:12px; font-weight:700; white-space:nowrap; }
+        .drug-view-btn { appearance:none; border:1px solid transparent; border-radius:8px; padding:8px 13px; background:transparent; color:#70485a; font-family:inherit; font-size:13px; font-weight:700; line-height:1.2; cursor:pointer; white-space:nowrap; }
+        .drug-view-btn.is-active { background:#a92760; border-color:#8f1f50; color:#fff; box-shadow:0 2px 6px rgba(169,39,96,.18); }
+        .drug-alpha-grid { display:grid !important; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:start; gap:16px 12px; }
+        .drug-alpha-group { display:flex; flex-direction:column; align-items:stretch; gap:7px; min-width:0; }
+        .drug-alpha-heading { margin:0; padding:5px 9px; border-radius:7px; background:#f1e2e9; color:#552d42; font:800 15px/1.2 'Manrope','DM Sans',sans-serif; }
+        .drug-alpha-options { display:flex; flex-direction:column; gap:6px; min-width:0; }
+        .drug-alpha-options .drug-option { width:100%; }
+        body.dark-mode .drug-view-toggle { background:#202a30; border-color:#46535e; }
+        body.dark-mode .drug-view-toggle > span { color:#cbd5dc; }
+        body.dark-mode .drug-view-btn { color:#d7e0e5; }
+        body.dark-mode .drug-view-btn.is-active { background:#198754; border-color:#167347; color:#fff; }
+        body.dark-mode .drug-alpha-heading { background:#303b45; color:#f1f3f5; }
+      }
+      @media screen and (max-width:1100px) { .drug-alpha-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+      @media screen and (max-width:900px) { .drug-alpha-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+      @media screen and (max-width:760px) { .drug-alpha-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @media screen and (max-width:520px) {
+        .drug-toolbar { align-items:stretch; }
+        .drug-view-toggle { justify-content:center; width:100%; box-sizing:border-box; }
+        .drug-view-btn { flex:1; }
+        .drug-alpha-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 8px; }
+      }
+    </style>
+
     <style id="treatment-drug-list-pink-controls">
       @media screen {
         body:not(.dark-mode) .drug-toolbar > span {
@@ -3154,6 +3182,7 @@ function toggleAvailableChecklist(viewId, button) {
         ["Metro", "T. METRONIDAZOLE 400 MG 1-0-1 ⨯ 7 DAYS."]
       ];
       const selectedOrder = { obstetric: [], gynecology: [] };
+      const drugDisplayMode = { obstetric: 'grouped', gynecology: 'grouped' };
       const definitions = {
         obstetric: { grid:'obstetric-drug-grid', count:'obstetric-drug-count', status:'obstetric-drug-status', button:'copy-obstetric-drugs', entries:obstetricEntries },
         gynecology: { grid:'gynecology-drug-grid', count:'gynecology-drug-count', status:'gynecology-drug-status', button:'copy-gynecology-drugs', entries:gynecologyEntries }
@@ -3216,6 +3245,34 @@ function toggleAvailableChecklist(viewId, button) {
         const cfg = definitions[type], grid = document.getElementById(cfg.grid);
         if (!grid) return;
         grid.innerHTML = '';
+        if (drugDisplayMode[type] === 'ungrouped') {
+          grid.classList.add('drug-alpha-grid');
+          const alphabeticalEntries = cfg.entries
+            .map((entry, index) => ({ entry, index }))
+            .sort((a, b) => a.entry[0].localeCompare(b.entry[0], undefined, { sensitivity:'base' }));
+          const letterGroups = new Map();
+          alphabeticalEntries.forEach(item => {
+            const firstLetter = item.entry[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().match(/[A-Z]/);
+            const letter = firstLetter ? firstLetter[0] : '#';
+            if (!letterGroups.has(letter)) letterGroups.set(letter, []);
+            letterGroups.get(letter).push(item);
+          });
+          letterGroups.forEach((items, letter) => {
+            const section = document.createElement('section');
+            section.className = 'drug-alpha-group';
+            const heading = document.createElement('h3');
+            heading.className = 'drug-alpha-heading';
+            heading.textContent = letter;
+            const options = document.createElement('div');
+            options.className = 'drug-alpha-options';
+            items.forEach(({ entry, index }) => options.appendChild(createDrugOption(type, entry, index)));
+            section.append(heading, options);
+            grid.appendChild(section);
+          });
+          updateCount(type);
+          return;
+        }
+        grid.classList.remove('drug-alpha-grid');
         if (type === 'obstetric' || type === 'gynecology') {
           const groups = type === 'obstetric' ? obstetricClinicalGroups : gynecologyClinicalGroups;
           const groupedNames = new Set();
@@ -3302,6 +3359,20 @@ function toggleAvailableChecklist(viewId, button) {
         render(type);
         const button = document.getElementById(definitions[type].button);
         if (button) button.addEventListener('click', event => copySelected(type, event));
+      });
+      document.querySelectorAll('.drug-view-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const type = button.dataset.drugType;
+          const mode = button.dataset.drugMode;
+          if (!definitions[type] || !['grouped', 'ungrouped'].includes(mode)) return;
+          drugDisplayMode[type] = mode;
+          document.querySelectorAll('.drug-view-btn[data-drug-type="' + type + '"]').forEach(option => {
+            const active = option.dataset.drugMode === mode;
+            option.classList.toggle('is-active', active);
+            option.setAttribute('aria-pressed', String(active));
+          });
+          render(type);
+        });
       });
       // Leaving either drug tab clears its selections. Returning to the tab
       // therefore always starts with an empty selection.
