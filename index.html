@@ -2982,6 +2982,10 @@ function toggleAvailableChecklist(viewId, button) {
       <section class="uga-shell drug-shell">
         <h2>Obstetric Drugs</h2>
         <div class="drug-toolbar"><span id="obstetric-drug-count" aria-live="polite">0 selected</span><div class="drug-view-toggle" role="group" aria-label="Obstetric drug display mode"><span>View:</span><button type="button" class="drug-view-btn is-active" data-drug-type="obstetric" data-drug-mode="grouped" aria-pressed="true">Grouped</button><button type="button" class="drug-view-btn" data-drug-type="obstetric" data-drug-mode="ungrouped" aria-pressed="false">Ungrouped</button></div><button type="button" class="action-btn drug-copy-btn" id="copy-obstetric-drugs">Copy Selected</button></div>
+        <div class="drug-quick-select autocomplete-wrapper" id="obstetric-drug-quick-select">
+          <div class="search-input-container"><span class="search-icon" aria-hidden="true">🔍</span><input type="text" id="obstetric-drug-search" class="autocomplete-input" placeholder="Search and select an obstetric drug..." autocomplete="off" aria-label="Search and select an obstetric drug" aria-controls="obstetric-drug-suggestions" aria-expanded="false"></div>
+          <ul id="obstetric-drug-suggestions" class="autocomplete-list" role="listbox"></ul>
+        </div>
         <div id="obstetric-drug-grid" class="drug-grid" aria-label="Obstetric drugs"></div>
         <p id="obstetric-drug-status" class="drug-status" role="status" aria-live="polite"></p>
       </section>
@@ -2992,6 +2996,10 @@ function toggleAvailableChecklist(viewId, button) {
       <section class="uga-shell drug-shell">
         <h2>Gynecology Drugs</h2>
         <div class="drug-toolbar"><span id="gynecology-drug-count" aria-live="polite">0 selected</span><div class="drug-view-toggle" role="group" aria-label="Gynecology drug display mode"><span>View:</span><button type="button" class="drug-view-btn is-active" data-drug-type="gynecology" data-drug-mode="grouped" aria-pressed="true">Grouped</button><button type="button" class="drug-view-btn" data-drug-type="gynecology" data-drug-mode="ungrouped" aria-pressed="false">Ungrouped</button></div><button type="button" class="action-btn drug-copy-btn" id="copy-gynecology-drugs">Copy Selected</button></div>
+        <div class="drug-quick-select autocomplete-wrapper" id="gynecology-drug-quick-select">
+          <div class="search-input-container"><span class="search-icon" aria-hidden="true">🔍</span><input type="text" id="gynecology-drug-search" class="autocomplete-input" placeholder="Search and select a gynecology drug..." autocomplete="off" aria-label="Search and select a gynecology drug" aria-controls="gynecology-drug-suggestions" aria-expanded="false"></div>
+          <ul id="gynecology-drug-suggestions" class="autocomplete-list" role="listbox"></ul>
+        </div>
         <div id="gynecology-drug-grid" class="drug-grid" aria-label="Gynecology drugs"></div>
         <p id="gynecology-drug-status" class="drug-status" role="status" aria-live="polite"></p>
       </section>
@@ -3061,6 +3069,24 @@ function toggleAvailableChecklist(viewId, button) {
         .drug-group-heading { font-size:14px; }
       }
     </style>
+    <style id="treatment-drug-quick-select-styles">
+      @media screen {
+        .drug-quick-select { width:min(100%, 620px); max-width:620px; margin:0 0 18px; }
+        .drug-quick-select .autocomplete-input { border-radius:12px; padding-top:12px; padding-bottom:12px; }
+        .drug-quick-select .autocomplete-list { z-index:1200; max-height:260px; }
+        .drug-quick-select .autocomplete-item { display:flex; align-items:center; gap:8px; }
+        .drug-quick-select .autocomplete-item.selected { color:#198754; font-weight:700; }
+        .drug-quick-select .drug-suggestion-check { display:inline-grid; place-items:center; width:18px; height:18px; flex:0 0 18px; border:1px solid #b7c9c1; border-radius:5px; font-size:12px; }
+        .drug-quick-select .autocomplete-item.selected .drug-suggestion-check { background:#e8f5ed; border-color:#80b59d; }
+        body.dark-mode .drug-quick-select .autocomplete-input { background:#202a30 !important; color:#e6ebf0 !important; border-color:#46535e !important; }
+        body.dark-mode .drug-quick-select .autocomplete-list { background:#202a30 !important; border-color:#46535e !important; }
+        body.dark-mode .drug-quick-select .autocomplete-item { color:#e6ebf0 !important; }
+        body.dark-mode .drug-quick-select .autocomplete-item:hover { background:#34404d !important; }
+        body.dark-mode .drug-quick-select .autocomplete-item.selected { background:#20382a !important; color:#8ce0a9 !important; }
+        body.dark-mode .drug-quick-select .drug-suggestion-check { border-color:#718078; }
+      }
+    </style>
+
     <style id="treatment-drug-view-toggle-styles">
       @media screen {
         .drug-view-toggle { display:inline-flex; align-items:center; gap:5px; padding:4px; border:1px solid #e5cbd6; border-radius:11px; background:#fff7fa; }
@@ -3235,6 +3261,7 @@ function toggleAvailableChecklist(viewId, button) {
             });
           }
           updateCount(type);
+          refreshDrugQuickSelect(type);
         });
         const nameSpan = document.createElement('span');
         nameSpan.textContent = name;
@@ -3310,6 +3337,88 @@ function toggleAvailableChecklist(viewId, button) {
         const count = document.getElementById(definitions[type].count);
         if (count) count.textContent = selectedOrder[type].length + ' selected';
       }
+      function refreshDrugQuickSelect(type) {
+        const input = document.getElementById(type + '-drug-search');
+        if (input && input.value.trim()) renderDrugQuickSuggestions(type, input.value);
+      }
+      function renderDrugQuickSuggestions(type, filter) {
+        const cfg = definitions[type];
+        const input = document.getElementById(type + '-drug-search');
+        const list = document.getElementById(type + '-drug-suggestions');
+        if (!cfg || !input || !list) return;
+        const term = String(filter || '').trim().toLowerCase();
+        list.innerHTML = '';
+        if (!term) {
+          list.style.display = 'none';
+          input.setAttribute('aria-expanded', 'false');
+          return;
+        }
+        const matches = cfg.entries.map((entry, index) => ({ entry, index }))
+          .filter(item => item.entry[0].toLowerCase().includes(term));
+        matches.forEach(({ entry, index }) => {
+          const selected = selectedOrder[type].includes(index);
+          const option = document.createElement('li');
+          option.className = 'autocomplete-item' + (selected ? ' selected' : '');
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', String(selected));
+          const mark = document.createElement('span');
+          mark.className = 'drug-suggestion-check';
+          mark.textContent = selected ? '✓' : '';
+          const name = document.createElement('span');
+          name.textContent = entry[0];
+          option.append(mark, name);
+          option.addEventListener('mousedown', event => {
+            event.preventDefault();
+            if (selectedOrder[type].includes(index)) {
+              selectedOrder[type] = selectedOrder[type].filter(value => value !== index);
+            } else {
+              selectedOrder[type].push(index);
+            }
+            const grid = document.getElementById(cfg.grid);
+            if (grid) grid.querySelectorAll('input[type="checkbox"]').forEach(box => {
+              if (Number(box.value) === index) box.checked = selectedOrder[type].includes(index);
+            });
+            updateCount(type);
+            // Clear the quick-search field and close the suggestion list after
+            // each selection so the user can immediately search for another drug.
+            input.value = '';
+            list.innerHTML = '';
+            list.style.display = 'none';
+            input.setAttribute('aria-expanded', 'false');
+          });
+          list.appendChild(option);
+        });
+        if (!matches.length) {
+          const empty = document.createElement('li');
+          empty.className = 'autocomplete-item';
+          empty.textContent = 'No matching drugs found';
+          empty.style.cursor = 'default';
+          list.appendChild(empty);
+        }
+        list.style.display = 'block';
+        input.setAttribute('aria-expanded', 'true');
+      }
+      function setupDrugQuickSelect(type) {
+        const input = document.getElementById(type + '-drug-search');
+        const list = document.getElementById(type + '-drug-suggestions');
+        if (!input || !list) return;
+        input.addEventListener('input', () => renderDrugQuickSuggestions(type, input.value));
+        input.addEventListener('focus', () => {
+          if (input.value.trim()) renderDrugQuickSuggestions(type, input.value);
+        });
+        input.addEventListener('blur', () => setTimeout(() => {
+          list.style.display = 'none';
+          input.setAttribute('aria-expanded', 'false');
+        }, 120));
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Escape') {
+            list.style.display = 'none';
+            input.setAttribute('aria-expanded', 'false');
+            input.blur();
+          }
+        });
+      }
+
       function legacyCopy(text) {
         const area = document.createElement('textarea'); area.value = text; area.readOnly = true;
         area.style.position = 'fixed'; area.style.opacity = '0'; area.style.fontSize = '16px';
@@ -3336,6 +3445,7 @@ function toggleAvailableChecklist(viewId, button) {
         const status = document.getElementById(definitions[type].status);
         if (status) status.textContent = '';
         updateCount(type);
+        refreshDrugQuickSelect(type);
       }
       function clearAllDrugSelections() {
         Object.keys(definitions).forEach(clearSelection);
@@ -3357,6 +3467,7 @@ function toggleAvailableChecklist(viewId, button) {
       }
       Object.keys(definitions).forEach(type => {
         render(type);
+        setupDrugQuickSelect(type);
         const button = document.getElementById(definitions[type].button);
         if (button) button.addEventListener('click', event => copySelected(type, event));
       });
@@ -5575,7 +5686,11 @@ Transfusion Reaction</strong><br>
         document.addEventListener('click', (event) => {
             document.querySelectorAll('.autocomplete-list').forEach((list) => {
                 const wrapper = list.closest('.autocomplete-wrapper');
-                if (wrapper && !wrapper.contains(event.target)) list.style.display = 'none';
+                if (wrapper && !wrapper.contains(event.target)) {
+                    list.style.display = 'none';
+                    const input = wrapper.querySelector('input');
+                    if (input) input.setAttribute('aria-expanded', 'false');
+                }
             });
         });
 
