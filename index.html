@@ -2961,6 +2961,11 @@ function toggleAvailableChecklist(viewId, button) {
           <a class="consent-link" href="#history-taking" id="postop-abdominal-direct-copy" style="text-decoration:none;">Postoperative Abdominal Surgery Proforma</a>
           <a class="consent-link" href="#history-taking" id="postpartum-vaginal-direct-copy" style="text-decoration:none;">Postpartum (Vaginal Delivery) Proforma</a>
           <a class="consent-link" href="#history-taking" id="postop-vaginal-direct-copy" style="text-decoration:none;">Postoperative Vaginal Surgery Proforma</a>
+          <a class="consent-link" href="#history-taking" id="usg-early-pregnancy-direct-copy" style="text-decoration:none;">USG Early Pregnancy</a>
+          <a class="consent-link" href="#history-taking" id="usg-obstetrics-growth-scan-direct-copy" style="text-decoration:none;">USG Obstetrics/ Growth Scan</a>
+          <a class="consent-link" href="#history-taking" id="usg-pelvis-direct-copy" style="text-decoration:none;">USG Pelvis</a>
+          <a class="consent-link" href="#history-taking" id="usg-pelvis-infertility-direct-copy" style="text-decoration:none;">USG Pelvis (Infertility)</a>
+          <a class="consent-link" href="#history-taking" id="usg-pelvis-mtp-rpoc-direct-copy" style="text-decoration:none;">USG Pelvis (MTP/ RPOC)</a>
         </div>
       </section>
     </div>
@@ -3738,6 +3743,47 @@ T. CALCIUM 0-1-0 FOR 30 DAYS.
 T. MVBC 1-0-1 FOR 30 DAYS.
 T. VITAMIN C 1-1-1 FOR 30 DAYS.
 FOLLOW UP IN GYNECOLOGY OPD SOS.</textarea>
+
+    <!-- Additional copy-ready ultrasound proformas -->
+    <textarea id="usg-early-pregnancy-copytext" readonly style="position:absolute;left:-10000px;top:0;">SINGLE INTRAUTERINE G.SAC SEEN.
+YOLK SAC: PRESENT ABSENT
+FETAL POLE: PRESENT ABSENT
+CARDIAC ACTIVITY: PRESENT ABSENT
+CROWN-RUMP LENGTH: MM , WEEK DAYS
+EDD:
+BILATERAL ADNEXA: CLEAR
+CORPUS LUTEUM ( OVARY) SEEN.</textarea>
+
+    <textarea id="usg-obstetrics-growth-scan-copytext" readonly style="position:absolute;left:-10000px;top:0;">SINGLE INTRAUTERINE LIVE FETUS
+CARDIAC ACTIVITY: PRESENT
+PRESENTATION:
+PLACENTA:
+LIQUOR: ADEQUATE
+UMBILICAL ARTERY DOPPLER: NORMAL
+E.F.W: KG
+WEEKS DAYS</textarea>
+
+    <textarea id="usg-pelvis-copytext" readonly style="position:absolute;left:-10000px;top:0;">UTERUS ANTEVERTED
+UT L:
+UT B:
+UT H:
+ENDOMETRIAL THICKNESS:
+RIGHT OVARY:
+LEFT OVARY:</textarea>
+
+    <textarea id="usg-pelvis-infertility-copytext" readonly style="position:absolute;left:-10000px;top:0;">UTERUS ANTEVERTED
+NORMAL SIZE
+ENDOMETRIAL THICKNESS:
+
+RIGHT OVARY VOLUME: NORMAL
+RIGHT OVARY: × MM FOLLICLE
+
+LEFT OVARY VOLUME: NORMAL
+LEFT OVARY : × MM FOLLICLE</textarea>
+
+    <textarea id="usg-pelvis-mtp-rpoc-copytext" readonly style="position:absolute;left:-10000px;top:0;">UTERUS ANTEVERTED
+× CM SIZE RPOC
+BILATERAL ADNEXA CLEAR</textarea>
 
     <!-- ==========================================
          INVESTIGATION CHART PRINT VIEW
@@ -7326,6 +7372,11 @@ Transfusion Reaction</strong><br>
   }
   attachCopy('obstetric-history-direct-copy', 'copy-obstetric-history', 'obstetric-history-copytext', 'obstetric-copy-status', 'Obstetric History Proforma');
   attachCopy('gynecology-history-direct-copy', 'copy-gynecology-history', 'gynecology-history-copytext', 'gynecology-copy-status', 'Gynecology History Proforma');
+  attachCopy('usg-early-pregnancy-direct-copy', null, 'usg-early-pregnancy-copytext', null, 'USG Early Pregnancy');
+  attachCopy('usg-obstetrics-growth-scan-direct-copy', null, 'usg-obstetrics-growth-scan-copytext', null, 'USG Obstetrics/ Growth Scan');
+  attachCopy('usg-pelvis-direct-copy', null, 'usg-pelvis-copytext', null, 'USG Pelvis');
+  attachCopy('usg-pelvis-infertility-direct-copy', null, 'usg-pelvis-infertility-copytext', null, 'USG Pelvis (Infertility)');
+  attachCopy('usg-pelvis-mtp-rpoc-direct-copy', null, 'usg-pelvis-mtp-rpoc-copytext', null, 'USG Pelvis (MTP/ RPOC)');
   attachCopy('postop-abdominal-direct-copy', null, 'postop-abdominal-copytext', null, 'Postoperative Abdominal Surgery Proforma');
   attachCopy('postpartum-vaginal-direct-copy', null, 'postpartum-vaginal-copytext', null, 'Postpartum (Vaginal Delivery) Proforma');
   attachCopy('postop-vaginal-direct-copy', null, 'postop-vaginal-copytext', null, 'Postoperative Vaginal Surgery Proforma');
