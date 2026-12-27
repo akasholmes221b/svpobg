@@ -8037,6 +8037,84 @@ Transfusion Reaction</strong><br>
   #discharge-surgical-notes-view .discharge-note-checklist { grid-template-columns: 1fr; }
 }
 </style>
+
+<style id="movement-tracking-styles">
+  #movement-tracking-toggle{position:fixed;right:16px;bottom:16px;z-index:10020;border:1px solid #64748b;border-radius:999px;padding:11px 16px;background:#263746;color:#fff;font:700 13px 'Helvetica Neue',Helvetica,Arial,sans-serif;box-shadow:0 5px 18px rgba(0,0,0,.22);cursor:pointer}
+  #movement-tracking-toggle[aria-pressed="true"]{background:#147d64;border-color:#147d64}
+  #movement-tracking-panel{position:fixed;right:16px;bottom:68px;z-index:10021;width:min(330px,calc(100vw - 32px));padding:14px;background:#fff;color:#202a33;border:1px solid #cbd5e1;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.2);font:13px/1.45 'Helvetica Neue',Helvetica,Arial,sans-serif;display:none}
+  #movement-tracking-panel.is-open{display:block}#movement-tracking-panel button{border:1px solid #9aa8b5;border-radius:8px;padding:8px 11px;background:#f1f5f9;color:#1f2937;font-weight:700;cursor:pointer;margin:5px 5px 0 0}
+  #movement-tracking-status{margin:8px 0 0;color:#475569}#movement-tracking-video{position:fixed;width:2px;height:2px;opacity:.001;pointer-events:none;left:-10px;top:-10px}
+  .movement-gaze-focus{outline:3px solid #e6a23c!important;outline-offset:3px!important;box-shadow:0 0 0 5px rgba(230,162,60,.22)!important;position:relative;z-index:10010}
+  #movement-calibration-layer{position:fixed;inset:0;z-index:10030;background:rgba(10,18,28,.88);display:none;color:white;font:600 16px/1.4 Arial,sans-serif;text-align:center}
+  #movement-calibration-layer.is-open{display:block}#movement-calibration-message{position:absolute;top:8%;left:5%;right:5%}#movement-calibration-target{position:absolute;width:58px;height:58px;border-radius:50%;border:5px solid white;background:#16a085;box-shadow:0 0 0 10px rgba(22,160,133,.25);transform:translate(-50%,-50%);cursor:pointer}
+  @media(prefers-color-scheme:dark){#movement-tracking-panel{background:#202b35;color:#f1f5f9;border-color:#475569}#movement-tracking-panel button{background:#334155;color:#f8fafc;border-color:#64748b}#movement-tracking-status{color:#cbd5e1}}
+  body.dark-mode #movement-tracking-panel,html.dark-mode #movement-tracking-panel{background:#202b35;color:#f1f5f9;border-color:#475569}body.dark-mode #movement-tracking-panel button,html.dark-mode #movement-tracking-panel button{background:#334155;color:#f8fafc;border-color:#64748b}body.dark-mode #movement-tracking-status,html.dark-mode #movement-tracking-status{color:#cbd5e1}
+</style>
+<button id="movement-tracking-toggle" type="button" aria-pressed="false">Toggle Movement Tracking</button>
+<section id="movement-tracking-panel" aria-label="Movement tracking controls">
+  <strong>Hands-free movement tracking</strong>
+  <p style="margin:6px 0 2px">Look at an option to highlight it, then pinch your thumb and index finger to select.</p>
+  <button type="button" id="movement-calibrate-button">Calibrate eye movement</button>
+  <button type="button" id="movement-tracking-stop">Turn tracking off</button>
+  <p id="movement-tracking-status" aria-live="polite">Tracking is off. Camera access is not active.</p>
+  <small>Camera processing runs in this browser session. Calibration is required each time tracking is enabled.</small>
+</section>
+<video id="movement-tracking-video" autoplay muted playsinline></video>
+<div id="movement-calibration-layer" role="dialog" aria-modal="true" aria-label="Eye tracking calibration">
+  <div id="movement-calibration-message">Look directly at the green target, then tap or click it. Repeat for all five positions.</div>
+  <button id="movement-calibration-target" type="button" aria-label="Capture calibration point"></button>
+</div>
+<script type="module" id="movement-tracking-module">
+(() => {
+ const toggle=document.getElementById('movement-tracking-toggle'), panel=document.getElementById('movement-tracking-panel'), status=document.getElementById('movement-tracking-status'), video=document.getElementById('movement-tracking-video'), calibrateBtn=document.getElementById('movement-calibrate-button'), stopBtn=document.getElementById('movement-tracking-stop'), layer=document.getElementById('movement-calibration-layer'), target=document.getElementById('movement-calibration-target'), message=document.getElementById('movement-calibration-message');
+ let stream=null,face=null,hands=null,running=false,raf=0,lastVideoTime=-1,lastRaw=null,calibration=[],mapX=null,mapY=null,focused=null,pinching=false,calibrating=false,calIndex=0;
+ const points=[[.1,.12],[.9,.12],[.5,.5],[.1,.88],[.9,.88]];
+ const setStatus=t=>status.textContent=t;
+ function setTrackingUI(on){toggle.setAttribute('aria-pressed',String(on));panel.classList.toggle('is-open',on);}
+ function rawGaze(lm){
+   if(!lm||lm.length<478)return null;
+   const eye=(iris,a,b,top,bottom)=>{const cx=(lm[a].x+lm[b].x)/2,cy=(lm[top].y+lm[bottom].y)/2;return [(lm[iris].x-cx)/Math.max(.025,Math.abs(lm[b].x-lm[a].x)),(lm[iris].y-cy)/Math.max(.018,Math.abs(lm[bottom].y-lm[top].y))]};
+   const l=eye(468,33,133,159,145),r=eye(473,362,263,386,374);return [(l[0]+r[0])/2,(l[1]+r[1])/2];
+ }
+ function solve(rows,vals){let a=rows.map((r,i)=>[...r,vals[i]]),n=3;for(let i=0;i<n;i++){let m=i;for(let j=i+1;j<n;j++)if(Math.abs(a[j][i])>Math.abs(a[m][i]))m=j;[a[i],a[m]]=[a[m],a[i]];let d=a[i][i];if(Math.abs(d)<1e-8)return null;for(let k=i;k<=n;k++)a[i][k]/=d;for(let j=0;j<n;j++)if(j!==i){let f=a[j][i];for(let k=i;k<=n;k++)a[j][k]-=f*a[i][k]}}return a.map(r=>r[n]);}
+ function fitCalibration(){const rows=calibration.map(c=>[1,c.raw[0],c.raw[1]]);mapX=solve(rows,calibration.map(c=>c.x));mapY=solve(rows,calibration.map(c=>c.y));return !!(mapX&&mapY)}
+ function mappedGaze(){if(!lastRaw||!mapX||!mapY)return null;const v=[1,lastRaw[0],lastRaw[1]];return {x:Math.max(0,Math.min(innerWidth-1,v.reduce((s,n,i)=>s+n*mapX[i],0))),y:Math.max(0,Math.min(innerHeight-1,v.reduce((s,n,i)=>s+n*mapY[i],0)))};}
+ function targetElement(x,y){let el=document.elementFromPoint(x,y);return el?.closest('a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[role="button"],[tabindex]:not([tabindex="-1"])')||null;}
+ function setFocus(el){if(el===focused)return;if(focused)focused.classList.remove('movement-gaze-focus');focused=el;if(focused)focused.classList.add('movement-gaze-focus');}
+ async function start(){
+   if(running)return;
+   panel.classList.add('is-open');
+   if(!window.isSecureContext||!navigator.mediaDevices?.getUserMedia){setStatus('Camera access is unavailable here. Open this page over HTTPS or from localhost, then allow camera permission. A directly opened local HTML file may block camera access.');return;}
+   toggle.disabled=true;toggle.setAttribute('aria-busy','true');
+   try{
+     setStatus('Requesting camera permission…');
+     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:640},height:{ideal:480}},audio:false});
+     video.srcObject=stream;await video.play();
+     setStatus('Loading eye and hand tracking models…');
+     /* Load the vision library only after the user enables tracking. A failed CDN import must not prevent the toggle's click handler from being installed. */
+     const {FaceLandmarker,HandLandmarker,FilesetResolver}=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm');
+     const vision=await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+     face=await FaceLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',delegate:'CPU'},runningMode:'VIDEO',numFaces:1});
+     hands=await HandLandmarker.createFromOptions(vision,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'CPU'},runningMode:'VIDEO',numHands:1});
+     running=true;toggle.setAttribute('aria-pressed','true');setStatus('Camera active. Calibrate your gaze before selecting options.');loop();
+   }catch(e){
+     if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;face=null;hands=null;running=false;toggle.setAttribute('aria-pressed','false');
+     setStatus('Tracking could not start: '+(e?.message||'camera or tracking model could not load')+'. Check camera permission, HTTPS/localhost access, and internet connectivity.');
+   }finally{toggle.disabled=false;toggle.removeAttribute('aria-busy');}
+ }
+ function stop(){running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;face=null;hands=null;setFocus(null);layer.classList.remove('is-open');calibrating=false;toggle.setAttribute('aria-pressed','false');panel.classList.remove('is-open');setStatus('Tracking is off. Camera access is not active.');}
+ function loop(){if(!running)return;if(video.readyState>=2&&video.currentTime!==lastVideoTime){lastVideoTime=video.currentTime;const now=performance.now();try{const fr=face.detectForVideo(video,now),hr=hands.detectForVideo(video,now);lastRaw=fr.faceLandmarks?.[0]?rawGaze(fr.faceLandmarks[0]):null;const hand=hr.landmarks?.[0];let pinch=false;if(hand){const dx=hand[4].x-hand[8].x,dy=hand[4].y-hand[8].y;pinch=Math.hypot(dx,dy)<.055;}
+   if(calibrating){setFocus(null);}else if(mapX&&lastRaw){const pt=mappedGaze(),el=pt&&targetElement(pt.x,pt.y);setFocus(el);if(pinch&&!pinching&&focused){if(!focused.closest('#movement-tracking-panel,#movement-calibration-layer')&&focused.id!=='movement-tracking-toggle'){focused.click();setStatus('Selected: '+(focused.innerText||focused.getAttribute('aria-label')||focused.tagName).trim().slice(0,80));}}}else setFocus(null);pinching=pinch;
+   }catch(e){/* Skip transient frame errors; keep the camera loop alive. */}}
+   raf=requestAnimationFrame(loop);
+ }
+ function beginCalibration(){if(!running){setStatus('Enable tracking first.');return;}calibration=[];calIndex=0;calibrating=true;setFocus(null);layer.classList.add('is-open');showCalibrationPoint();}
+ function showCalibrationPoint(){const [x,y]=points[calIndex];target.style.left=(x*100)+'%';target.style.top=(y*100)+'%';message.textContent=`Calibration point ${calIndex+1} of 5: look at the green target, keep your head still, then tap or click the target.`;}
+ target.addEventListener('click',()=>{if(!calibrating||!lastRaw){message.textContent='Face not detected. Look toward the camera and try again.';return;}const [x,y]=points[calIndex];calibration.push({raw:lastRaw,x:x*innerWidth,y:y*innerHeight});calIndex++;if(calIndex<points.length){showCalibrationPoint();}else{calibrating=false;layer.classList.remove('is-open');if(fitCalibration())setStatus('Calibration complete. Look at an option until it is highlighted, then pinch to select.');else setStatus('Calibration failed. Please try again with steady lighting and your face visible.');}});
+ toggle.addEventListener('click',()=>{if(running){panel.classList.toggle('is-open');}else{panel.classList.add('is-open');start();}});calibrateBtn.addEventListener('click',beginCalibration);stopBtn.addEventListener('click',stop);window.addEventListener('beforeunload',stop);
+})();
+</script>
+
 </body>
 </html>
 
