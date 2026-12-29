@@ -8215,4 +8215,21 @@ Transfusion Reaction</strong><br>
     filter: grayscale(1) sepia(1) saturate(4) hue-rotate(95deg) brightness(.78);
   }
 }
+
+        /* Keep each drug-list Copy Selected action accessible while scrolling. */
+        .drug-copy-btn {
+            position: fixed !important;
+            right: max(18px, env(safe-area-inset-right));
+            bottom: max(18px, env(safe-area-inset-bottom));
+            z-index: 10000;
+            min-width: 168px;
+            padding: 15px 22px;
+            border-radius: 999px;
+            box-shadow: 0 8px 24px rgba(25, 20, 30, .28);
+        }
+        .drug-shell { padding-bottom: 100px !important; }
+        @media (max-width: 520px) {
+            .drug-copy-btn { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); min-width: 150px; padding: 13px 18px; }
+        }
+        @media print { .drug-copy-btn { display: none !important; } }
 </style>
