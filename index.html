@@ -3097,6 +3097,61 @@ function toggleAvailableChecklist(viewId, button) {
         .drug-group-heading { font-size:14px; }
       }
     </style>
+
+    <style id="drug-groups-eight-column-layout">
+      @media screen {
+        /* Arrange clinical categories as eight vertical columns across the page. */
+        .drug-grid {
+          display:grid !important;
+          grid-template-columns:repeat(8,minmax(0,1fr)) !important;
+          align-items:start !important;
+          gap:18px 10px !important;
+        }
+        .drug-group-row {
+          display:flex !important;
+          flex-direction:column !important;
+          align-items:stretch !important;
+          gap:8px !important;
+          min-width:0 !important;
+          padding:0 !important;
+        }
+        .drug-group-heading {
+          min-height:2.7em !important;
+          margin:0 !important;
+          line-height:1.3 !important;
+          overflow-wrap:anywhere !important;
+        }
+        .drug-group-options {
+          display:grid !important;
+          grid-template-columns:minmax(0,1fr) !important;
+          gap:6px !important;
+          min-width:0 !important;
+        }
+        .drug-remaining-grid {
+          grid-column:1 / -1 !important;
+          display:grid !important;
+          grid-template-columns:repeat(8,minmax(0,1fr)) !important;
+          gap:6px 10px !important;
+          min-width:0 !important;
+        }
+        .drug-option {
+          min-width:0 !important;
+          padding:6px 7px !important;
+          gap:6px !important;
+          font-size:13px !important;
+          overflow-wrap:anywhere !important;
+        }
+        .drug-option span { min-width:0 !important; overflow-wrap:anywhere !important; }
+      }
+      @media screen and (max-width:900px) {
+        .drug-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+        .drug-remaining-grid { grid-template-columns:repeat(4,minmax(0,1fr)) !important; }
+      }
+      @media screen and (max-width:520px) {
+        .drug-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:16px 8px !important; }
+        .drug-remaining-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+      }
+    </style>
     <style id="treatment-drug-quick-select-styles">
       @media screen {
         .drug-quick-select { width:min(100%, 620px); max-width:620px; margin:0 0 18px; }
