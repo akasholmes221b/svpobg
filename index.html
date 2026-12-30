@@ -3044,16 +3044,10 @@ function toggleAvailableChecklist(viewId, button) {
         .drug-toolbar > span { font-weight:700; color:#176b69; }
         .drug-copy-btn { width:auto; min-width:150px; margin:0; }
         .drug-grid { display:flex; flex-direction:column; gap:12px; }
-        /* Eight compact clinical columns on desktop; each category's drugs remain stacked vertically. */
-        .drug-grid.drug-grouped-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); align-items:start; gap:12px 8px; }
-        .drug-group-row { display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:4px 0; border:0; min-width:0; }
-        .drug-group-heading { margin:0; color:#552d42; font-family:'Manrope','DM Sans',sans-serif; font-size:11px; line-height:1.25; font-weight:800; overflow-wrap:anywhere; }
-        .drug-group-options { display:flex; flex-direction:column; align-items:stretch; gap:4px; min-width:0; }
-        /* Keep the ungrouped/remaining checklist in its familiar compact wrapping layout. */
-        .drug-remaining-grid { display:flex; flex-wrap:wrap; align-items:flex-start; gap:6px 8px; padding-top:3px; }
-        .drug-remaining-grid .drug-option { flex:0 1 auto; width:auto; max-width:100%; white-space:normal; }
-        .drug-group-row .drug-option { padding:5px 5px; gap:5px; font-size:10px; line-height:1.2; border-radius:7px; }
-        .drug-group-row .drug-option input { width:13px; height:13px; margin-top:1px; }
+        .drug-group-row { display:grid; grid-template-columns:minmax(155px, .8fr) minmax(0, 3.2fr); align-items:center; gap:10px; padding:5px 0; border:0; }
+        .drug-group-heading { margin:0; color:#552d42; font-family:'Manrope','DM Sans',sans-serif; font-size:14px; line-height:1.35; font-weight:800; }
+        .drug-group-options { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; gap:6px 10px; }
+        .drug-remaining-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:stretch; gap:6px 10px; padding-top:3px; }
         .drug-option { display:flex; align-items:flex-start; gap:8px; min-width:0; padding:8px 9px; border:1px solid #efd5e0; border-radius:9px; background:#fff5f8; color:#553747; font-size:14px; line-height:1.35; cursor:pointer; box-sizing:border-box; }
         .drug-option input { flex:0 0 auto; margin:2px 0 0; width:16px; height:16px; accent-color:#176b69; }
         .drug-option:has(input:checked) { background:#e8f5ed; border-color:#80b59d; }
@@ -3087,23 +3081,19 @@ function toggleAvailableChecklist(viewId, button) {
         }
         body.dark-mode .drug-copy-btn { background:#198754 !important; color:#fff !important; }
       }
-      @media screen and (max-width:1200px) {
-        .drug-grid.drug-grouped-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
-        .drug-group-heading { font-size:10.5px; }
-        .drug-group-row .drug-option { font-size:9.5px; padding:4px; }
+      @media screen and (max-width:1100px) {
+        .drug-group-options, .drug-remaining-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
       }
       @media screen and (max-width:900px) {
-        .drug-grid.drug-grouped-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-        .drug-group-heading { font-size:12px; }
-        .drug-group-row .drug-option { font-size:11px; padding:5px; }
+        .drug-group-options, .drug-remaining-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
       }
       @media screen and (max-width:760px) {
-        .drug-grid.drug-grouped-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .drug-group-row { grid-template-columns:1fr; gap:6px; }
+        .drug-group-options, .drug-remaining-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
       }
       @media screen and (max-width:520px) {
         .drug-copy-btn { width:100%; }
-        .drug-group-options { gap:6px; }
-        .drug-remaining-grid { gap:6px 8px; }
+        .drug-group-options, .drug-remaining-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
         .drug-group-heading { font-size:14px; }
       }
     </style>
@@ -3311,7 +3301,6 @@ function toggleAvailableChecklist(viewId, button) {
         if (!grid) return;
         grid.innerHTML = '';
         if (drugDisplayMode[type] === 'ungrouped') {
-          grid.classList.remove('drug-grouped-grid');
           grid.classList.add('drug-alpha-grid');
           const alphabeticalEntries = cfg.entries
             .map((entry, index) => ({ entry, index }))
@@ -3339,11 +3328,8 @@ function toggleAvailableChecklist(viewId, button) {
           return;
         }
         grid.classList.remove('drug-alpha-grid');
-        grid.classList.add('drug-grouped-grid');
         if (type === 'obstetric' || type === 'gynecology') {
-          const groups = (type === 'obstetric' ? obstetricClinicalGroups : gynecologyClinicalGroups)
-            .slice()
-            .sort((a, b) => a.heading.localeCompare(b.heading, undefined, { numeric:true, sensitivity:'base' }));
+          const groups = type === 'obstetric' ? obstetricClinicalGroups : gynecologyClinicalGroups;
           const groupedNames = new Set();
           groups.forEach(group => {
             const row = document.createElement('div');
@@ -7415,19 +7401,7 @@ Transfusion Reaction</strong><br>
         : escapeHtml(content);
       return safeIndent + formatted;
     }).join('<br>');
-    return '<html><body><div style="font-family:Arial,sans-serif;">' + html + '</div>
-
-<style id="drug-group-headings-larger-font">
-@media screen {
-  /* Enlarge category headings only; keep drug boxes and all spacing unchanged. */
-  .drug-group-heading {
-    font-size:14px !important;
-    line-height:1.25 !important;
-  }
-}
-</style>
-
-</body></html>';
+    return '<html><body><div style="font-family:Arial,sans-serif;">' + html + '</div></body></html>';
   }
   async function copyText(text, fieldId) {
     const labels = boldLabelsByField[fieldId] || [];
@@ -7972,19 +7946,7 @@ Transfusion Reaction</strong><br>
     let ok = false;
     if (navigator.clipboard && window.isSecureContext && window.ClipboardItem) {
       try {
-        const richDocument = '<!doctype html><html><body>' + note.html + '
-
-<style id="drug-group-headings-larger-font">
-@media screen {
-  /* Enlarge category headings only; keep drug boxes and all spacing unchanged. */
-  .drug-group-heading {
-    font-size:14px !important;
-    line-height:1.25 !important;
-  }
-}
-</style>
-
-</body></html>';
+        const richDocument = '<!doctype html><html><body>' + note.html + '</body></html>';
         const item = new ClipboardItem({
           'text/html': new Blob([richDocument], { type: 'text/html' }),
           'text/plain': new Blob([note.text], { type: 'text/plain' })
@@ -8134,73 +8096,6 @@ Transfusion Reaction</strong><br>
   #discharge-surgical-notes-view .discharge-note-checklist { grid-template-columns: 1fr; }
 }
 </style>
-
-<style id="drug-checkbox-compact-eight-column-update">
-@media screen {
-  /* Smaller, less crowded selectable drug boxes in both drug lists. */
-  .drug-option,
-  .drug-group-row .drug-option,
-  .drug-remaining-grid .drug-option,
-  .drug-alpha-options .drug-option {
-    box-sizing:border-box !important;
-    min-width:0 !important;
-    padding:3px 4px !important;
-    gap:4px !important;
-    border-radius:5px !important;
-    font-size:12px !important;
-    line-height:1.15 !important;
-    align-items:flex-start !important;
-  }
-  .drug-option input,
-  .drug-group-row .drug-option input {
-    width:12px !important;
-    height:12px !important;
-    flex:0 0 12px !important;
-    margin:1px 0 0 !important;
-  }
-  .drug-option span { min-width:0; overflow-wrap:anywhere; }
-
-  /* The ungrouped/remaining Obstetric checklist (Albendazole through Zifi)
-     is arranged in four readable columns; entries are alphabetically sorted
-     by the rendering logic above. */
-  .drug-remaining-grid {
-    display:grid !important;
-    /* Four compact columns; keep each selectable box close to the width
-       of the compact boxes in the grouped list above, rather than stretching
-       four cards across the entire monitor. */
-    grid-template-columns:repeat(4,minmax(112px,136px)) !important;
-    align-items:start !important;
-    justify-content:start !important;
-    gap:5px 8px !important;
-    width:100% !important;
-    min-width:0 !important;
-  }
-  .drug-remaining-grid .drug-option {
-    width:100% !important;
-    max-width:136px !important;
-    min-width:0 !important;
-    white-space:normal !important;
-  }
-}
-@media screen and (max-width:600px) {
-  .drug-remaining-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
-  .drug-remaining-grid .drug-option { max-width:100% !important; }
-  .drug-option, .drug-group-row .drug-option { font-size:13px !important; padding:4px 5px !important; }
-}
-</style>
-
-
-
-<style id="drug-group-headings-larger-font">
-@media screen {
-  /* Enlarge category headings only; keep drug boxes and all spacing unchanged. */
-  .drug-group-heading {
-    font-size:14px !important;
-    line-height:1.25 !important;
-  }
-}
-</style>
-
 </body>
 </html>
 
