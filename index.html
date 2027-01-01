@@ -3956,6 +3956,7 @@ BILATERAL ADNEXA CLEAR</textarea>
     <div id="form1-view" class="form-view" style="display: none;">
         <div class="top-nav">
             <a href="#main" class="back-btn">&larr; Back to Main Menu</a>
+            <button type="button" class="clear-form-btn" onclick="clearFormView('form1-view')">Clear Form</button>
         </div>
 
         <div class="btn-container">
@@ -4345,6 +4346,7 @@ BILATERAL ADNEXA CLEAR</textarea>
     <div id="form2-view" class="form-view" style="display: none;">
         <div class="top-nav">
             <a href="#main" class="back-btn">&larr; Back to Main Menu</a>
+            <button type="button" class="clear-form-btn" onclick="clearFormView('form2-view')">Clear Form</button>
         </div>
 
         <div class="btn-container">
@@ -4918,6 +4920,7 @@ Transfusion Reaction</strong><br>
     <div id="form3-view" class="form-view" style="display: none;">
         <div class="top-nav">
             <a href="#main" class="back-btn">&larr; Back to Main Menu</a>
+            <button type="button" class="clear-form-btn" onclick="clearFormView('form3-view')">Clear Form</button>
         </div>
 
         <div class="btn-container">
@@ -5558,6 +5561,7 @@ Transfusion Reaction</strong><br>
     <div id="bt-note-view" class="form-view" style="display: none;">
         <div class="top-nav">
             <a href="#notes-menu" class="back-btn">&larr; Back to Notes Menu</a>
+            <button type="button" class="clear-form-btn" onclick="clearFormView('bt-note-view')">Clear Form</button>
         </div>
 
         <div class="btn-container">
@@ -5673,6 +5677,7 @@ Transfusion Reaction</strong><br>
     <div id="induction-note-view" class="form-view" style="display: none;">
         <div class="top-nav">
             <a href="#notes-menu" class="back-btn">&larr; Back to Notes Menu</a>
+            <button type="button" class="clear-form-btn" onclick="clearFormView('induction-note-view')">Clear Form</button>
         </div>
 
         <div class="btn-container">
@@ -7260,6 +7265,19 @@ Transfusion Reaction</strong><br>
   .form-view .form-container .header { margin-bottom: 18px; }
   .form-view .form-container .title { line-height: 1.35; }
   .form-view .top-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .form-view .clear-form-btn {
+    margin-left: auto; padding: 8px 14px; border: 1px solid #b94a48; border-radius: 6px;
+    background: #fff; color: #a83232; font: inherit; font-size: 13px; font-weight: 700;
+    cursor: pointer; min-height: 36px;
+  }
+  .form-view .clear-form-btn:hover { background: #fff0f0; }
+  body.dark-mode .form-view .clear-form-btn {
+    background: #243b39; color: #a9d8c8; border-color: #3b5b55;
+  }
+  body.dark-mode .form-view .clear-form-btn:hover {
+    background: #29413f; border-color: #659d8e;
+  }
+  @media print { .form-view .clear-form-btn { display: none !important; } }
   .form-view .back-btn { transition: transform .16s ease, background .16s ease, box-shadow .16s ease; }
   .form-view .back-btn:hover { transform: translateX(-2px); }
   .form-view .form-container .checkbox-item { margin-bottom: 8px; }
@@ -7771,37 +7789,43 @@ Transfusion Reaction</strong><br>
     }));
   }
 
-  function clearConsentForms() {
-    ['form1-view', 'form2-view', 'form3-view'].forEach(viewId => {
-      const view = document.getElementById(viewId);
-      if (!view) return;
-      view.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]), textarea').forEach(field => { field.value = ''; });
-      view.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.checked = false;
-        delete cb.dataset.procedureSelectionOrder;
-        cb.dispatchEvent(new Event('change', { bubbles: true }));
-      });
-      view.querySelectorAll('.checkbox-item').forEach(item => {
-        item.classList.remove('selected-highlight', 'hide-for-print');
-        item.style.order = '9999';
-      });
-      view.querySelectorAll('.autocomplete-list').forEach(list => { list.innerHTML = ''; list.style.display = 'none'; });
-      view.classList.remove('checklist-expanded');
-      view.querySelectorAll('.checklist-toggle').forEach(button => {
-        button.setAttribute('aria-checked', 'false');
-        const label = button.querySelector('.checklist-toggle-label');
-        if (label) label.textContent = 'Show Checklist';
-      });
-      view.querySelectorAll('.procedure-type-option').forEach(option => option.classList.remove('hide-for-print'));
+  // Clear only when the user explicitly presses the Clear Form button.
+  // Navigation between tabs/views intentionally preserves every entered value.
+  window.clearFormView = function(viewId) {
+    const view = document.getElementById(viewId);
+    if (!view) return;
+    view.querySelectorAll('input, textarea, select').forEach(field => {
+      if (field.type === 'checkbox' || field.type === 'radio') {
+        field.checked = false;
+      } else if (field.tagName === 'SELECT') {
+        field.selectedIndex = 0;
+      } else {
+        field.value = '';
+      }
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    if (typeof window.resetSurgicalIndications === 'function') window.resetSurgicalIndications();
-  }
+    view.querySelectorAll('[contenteditable="true"]').forEach(field => { field.textContent = ''; });
+    view.querySelectorAll('.checkbox-item').forEach(item => {
+      item.classList.remove('selected-highlight', 'hide-for-print');
+      item.style.order = '9999';
+    });
+    view.querySelectorAll('.autocomplete-list').forEach(list => { list.innerHTML = ''; list.style.display = 'none'; });
+    view.querySelectorAll('.checklist-toggle').forEach(button => {
+      button.setAttribute('aria-checked', 'false');
+      const label = button.querySelector('.checklist-toggle-label');
+      if (label) label.textContent = 'Show Checklist';
+    });
+    view.querySelectorAll('.procedure-type-option').forEach(option => option.classList.remove('hide-for-print'));
+    view.classList.remove('checklist-expanded');
+    if (viewId === 'form2-view' || viewId === 'form3-view') {
+      view.querySelectorAll('input[type="checkbox"]').forEach(cb => delete cb.dataset.procedureSelectionOrder);
+      if (typeof window.resetSurgicalIndications === 'function') window.resetSurgicalIndications();
+    }
+  };
 
-  let previousRoot = rootSection(location.hash || '#main');
   window.addEventListener('hashchange', () => {
-    const nextRoot = rootSection(location.hash || '#main');
-    if (previousRoot !== nextRoot && (previousRoot !== null || nextRoot !== null)) clearConsentForms();
-    previousRoot = nextRoot;
+    // Do not clear form data when switching tabs or returning to the menu.
     updateActiveTab();
   });
 
